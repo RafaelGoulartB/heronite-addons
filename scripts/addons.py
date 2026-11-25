@@ -498,16 +498,16 @@ def cmd_pr_check(args):
             line += f", by {new['owner']}, from {new['repository']}"
             if old is not None and kind == "themes":
                 a, b = pinned(old["package"]["url"]), pinned(new["package"]["url"])
-                if a[0] == b[0] == "github.com" and a[1] == b[1] and not a[2].startswith("tag:") and not b[2].startswith("tag:"):
+                if a[0] == b[0] == "github.com" and a[1] == b[1] and a[2] != b[2] and not a[2].startswith("tag:") and not b[2].startswith("tag:"):
                     line += f" ([what changed](https://github.com/{b[1]}/compare/{a[2]}...{b[2]}))"
             if old is not None and kind == "metadata":
                 a, b = pinned(old["files"]["source.js"]["url"]), pinned(new["files"]["source.js"]["url"])
-                if a[0] == b[0] == "github.com" and a[1] == b[1]:
+                if a[0] == b[0] == "github.com" and a[1] == b[1] and a[2] != b[2]:
                     line += f" ([what changed](https://github.com/{b[1]}/compare/{a[2]}...{b[2]}))"
             notes.append(line)
-    report = "\n".join(notes) or "No entry changed."
+    report = "\n".join(notes) or ("" if problems else "No entry changed.")
     if problems:
-        report += "\n\n**Problems**\n\n" + "\n".join(f"- {p}" for p in problems)
+        report = (report + "\n\n" if report else "") + "**Problems**\n\n" + "\n".join(f"- {p}" for p in problems)
     print(report)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(f"## Add-ons in this pull request\n\n{report}\n", encoding="utf-8")
