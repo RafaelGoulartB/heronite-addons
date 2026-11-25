@@ -1,0 +1,11 @@
+{
+  "id": "bento-grid",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/themes/desktop/packages/bento-grid-1.0.0.heronite-theme",
+    "sha256": "dfbe05064476b178ce6d0238676fdd9f74f9360220aff9a588fcf05657296f83"
+  },
+  "preview": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/themes/desktop/bento-grid/preview.webp",
+  "previewLight": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/themes/desktop/bento-grid/preview-light.webp"
+}

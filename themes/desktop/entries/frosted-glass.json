@@ -1,0 +1,11 @@
+{
+  "id": "frosted-glass",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/themes/desktop/packages/frosted-glass-1.0.0.heronite-theme",
+    "sha256": "7d1395ac50faf6bf41633e95344a11d079694ff042c7b4be8f759934a555bcb5"
+  },
+  "preview": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/themes/desktop/frosted-glass/preview.webp",
+  "previewLight": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/themes/desktop/frosted-glass/preview-light.webp"
+}

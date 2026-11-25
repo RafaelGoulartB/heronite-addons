@@ -1,0 +1,15 @@
+{
+  "id": "wikipedia",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "files": {
+    "source.toml": {
+      "url": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/metadata/wikipedia/source.toml",
+      "sha256": "5d12d1646140a78c7e9614f028aa98178db81d45df879e3f0e26248841e71c54"
+    },
+    "source.js": {
+      "url": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/metadata/wikipedia/source.js",
+      "sha256": "382556b0935ac6b7c20478b4fe0f1d55c4a039cc331f659d5c4482e3b1c4218e"
+    }
+  }
+}

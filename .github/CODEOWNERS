@@ -1,0 +1,6 @@
+# Every change is reviewed by a maintainer. An entry's owner is checked by
+# scripts/addons.py pr-check (owners outside the project cannot be code
+# owners here).
+*                 @RafaelGoulartB
+/.github/         @RafaelGoulartB
+/scripts/         @RafaelGoulartB

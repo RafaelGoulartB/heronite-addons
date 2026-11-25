@@ -1,0 +1,15 @@
+{
+  "id": "vndb",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "files": {
+    "source.toml": {
+      "url": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/metadata/vndb/source.toml",
+      "sha256": "793489b77d5b4da349eea542cd89b874a34d7a66387c10588bc678ccb89e08e7"
+    },
+    "source.js": {
+      "url": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/metadata/vndb/source.js",
+      "sha256": "7acdc1a6a4ca0a95e3b2298b82a64ddaf63aee2055750937f58b16b909a93832"
+    }
+  }
+}

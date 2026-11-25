@@ -1,0 +1,37 @@
+# Every day: every pinned file is downloaded again. One that is gone or
+# changed opens an issue; the app already refuses it, and a maintainer
+# removes the entry or asks its owner for a new one.
+name: health
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download every pinned file
+        id: health
+        env:
+          GH_TOKEN: ${{ secrets.ADDONS_READ_TOKEN }}
+        run: python3 scripts/addons.py health | tee health.txt
+      - name: Open an issue
+        if: failure() && steps.health.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Add-ons whose files are gone or changed"
+          if [ -z "$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[].number')" ]; then
+            gh issue create --title "$title" --body-file health.txt
+          fi

@@ -1,0 +1,70 @@
+# Heronite add-ons
+
+The list of add-ons Heronite shows as its own: what appears in **Get more
+sources** (metadata) and **☰ → Themes → Get more themes** (desktop themes).
+
+This repository holds **no add-on's code**. Each add-on lives in its
+author's repository; here it has one small entry that says who owns it and
+where its files are, pinned to a commit with their SHA-256. What was
+reviewed is exactly what installs: a file that changes afterwards is
+refused by the app, so every update goes through a pull request here.
+
+## Kinds
+
+| Kind | Folder | The app reads | State |
+| --- | --- | --- | --- |
+| Metadata sources | [`metadata/`](metadata) | `metadata/index.json` | open |
+| Desktop themes | [`themes/desktop/`](themes/desktop) | `themes/desktop/index.json` | open |
+| Console themes | [`themes/console/`](themes/console) | — | reserved |
+| Extensions | [`extensions/`](extensions) | — | reserved |
+
+```text
+<kind>/entries/<id>.json   one entry per add-on: owner, repository, pinned files
+<kind>/index.json          the list the app reads (built from the entries; never edited by hand)
+scripts/addons.py          builds and checks the lists
+scripts/kinds/             the checks of each kind, as the app makes them
+```
+
+The add-ons made by the Heronite project are in
+[heronite-addons-official](https://github.com/RafaelGoulartB/heronite-addons-official),
+listed here like anyone's.
+
+## Adding or updating an add-on
+
+See [CONTRIBUTING.md](CONTRIBUTING.md): you open a pull request that adds
+or changes your entry; the checks run, a maintainer reviews it, and once
+merged the lists are rebuilt.
+
+## The tools
+
+```sh
+python3 scripts/addons.py build                 # rebuild every <kind>/index.json
+python3 scripts/addons.py check                 # fail when one is out of date
+python3 scripts/addons.py health                # download every pinned file again
+python3 scripts/addons.py mirror mirror         # the lists with their files beside them
+python3 scripts/addons.py pack FOLDER OUT_DIR   # a theme's package, always the same bytes
+python3 scripts/addons.py pin --repo PATH KIND ID   # point an entry at a clone's current commit
+```
+
+`--local OWNER/REPO=PATH` reads a repository from a clone instead of the
+network (`git show <commit>:<path>`); `GH_TOKEN` reads private repositories.
+
+**Trying the lists in Heronite.** `python3 scripts/addons.py mirror mirror`
+writes the lists with every file beside them under `mirror/` (ignored by
+git). A debug build of Heronite next to this repository reads them by
+itself; any build reads them with
+`HERONITE_EXTENSIONS_INDEX=$PWD/mirror/metadata/index.json` and
+`HERONITE_THEMES_INDEX=$PWD/mirror/themes/desktop/index.json`.
+
+## Before this repository is public
+
+- Make this repository and `heronite-addons-official` public: the app
+  reads both without a token.
+- While they are private, the workflows read the official add-ons with the
+  `ADDONS_READ_TOKEN` secret (a token that can read
+  `heronite-addons-official`); without it they fail to download.
+- Protect `main`: pull requests only, one approving review from a code
+  owner, the `check` workflow passing, no force pushes.
+- Heronite 1.7 and 1.8 read the metadata list at
+  `RafaelGoulartB/Heronite/main/extensions/metadata/index.json`: keep that
+  file as a copy of `metadata/index.json` there.

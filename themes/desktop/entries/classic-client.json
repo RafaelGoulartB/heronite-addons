@@ -1,0 +1,10 @@
+{
+  "id": "classic-client",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/themes/desktop/packages/classic-client-1.0.0.heronite-theme",
+    "sha256": "57bda830994abafaca6ebaed25bca45cf5aac86d02265e2d53410d08a4da783b"
+  },
+  "preview": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/themes/desktop/classic-client/preview.webp"
+}
