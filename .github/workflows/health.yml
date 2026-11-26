@@ -21,7 +21,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Can the official add-ons be read?
+        id: access
+        env:
+          GH_TOKEN: ${{ github.token }}
+          READ_TOKEN: ${{ secrets.ADDONS_READ_TOKEN }}
+        run: |
+          # While heronite-addons-official is private, its files need a token.
+          if [ -n "$READ_TOKEN" ] || [ "$(gh api repos/RafaelGoulartB/heronite-addons-official --jq .private 2>/dev/null)" = "false" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::heronite-addons-official is private and ADDONS_READ_TOKEN is not set: skipped."
+          fi
       - name: Download every pinned file
+        if: steps.access.outputs.ok == 'true'
         id: health
         env:
           GH_TOKEN: ${{ secrets.ADDONS_READ_TOKEN }}
