@@ -7,7 +7,9 @@ This repository holds **no add-on's code**. Each add-on lives in its
 author's repository; here it has one small entry that says who owns it and
 where its files are, pinned to a commit with their SHA-256. What was
 reviewed is exactly what installs: a file that changes afterwards is
-refused by the app, so every update goes through a pull request here.
+refused by the app, so every update goes through a pull request here. The
+lists name each add-on's code as it was approved (`repo`: its folder at
+the pinned commit), and the app's gallery links to it.
 
 ## Kinds
 

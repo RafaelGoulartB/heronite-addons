@@ -192,6 +192,22 @@ def ref(url, data):
     return {"url": url, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data)}
 
 
+def source_page(e, url):
+    """The page of the add-on's code as it was approved: the folder of
+    `url` in its repository at the pinned commit (or the release's page)."""
+    forge, _, pin, path = pinned(url)
+    base = e["repository"].rstrip("/").removesuffix(".git")
+    if pin.startswith("tag:"):
+        return f"{base}/releases/tag/{urllib.parse.quote(pin[4:])}"
+    folder = str(PurePosixPath(path).parent)
+    tail = "" if folder == "." else f"/{folder}"
+    return {
+        "github.com": f"{base}/tree/{pin}{tail}",
+        "gitlab.com": f"{base}/-/tree/{pin}{tail}",
+        "codeberg.org": f"{base}/src/commit/{pin}{tail}",
+    }[forge]
+
+
 def checked(url, sha256, limit):
     data = fetch(url, limit)
     if hashlib.sha256(data).hexdigest() != sha256:
@@ -297,6 +313,7 @@ def build_metadata(eid, e, tmp):
     out = kind_checks(METADATA.entry, folder, "https://example.org/")
     for name in ("source.toml", "source.js"):
         out["files"][name] = ref(e["files"][name]["url"], blobs[name])
+    out["repo"] = source_page(e, e["files"]["source.toml"]["url"])
     return out, {f"{eid}/{name}": data for name, data in blobs.items()}
 
 
@@ -326,6 +343,8 @@ def build_theme(eid, e, tmp):
         out[key] = ref(e[key], picture)
         blobs[f"{eid}/{name}"] = picture
     out["package"] = ref(e["package"]["url"], package)
+    # Its folder, where its preview is (the package may sit elsewhere).
+    out["repo"] = source_page(e, e["preview"])
     return out, blobs
 
 

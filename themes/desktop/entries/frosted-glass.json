@@ -3,9 +3,9 @@
   "owner": "RafaelGoulartB",
   "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
   "package": {
-    "url": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/themes/desktop/packages/frosted-glass-1.0.0.heronite-theme",
-    "sha256": "7d1395ac50faf6bf41633e95344a11d079694ff042c7b4be8f759934a555bcb5"
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e1a903cc59e945956652fccdcf78570c6f627931/themes/desktop/packages/frosted-glass-1.0.1.heronite-theme",
+    "sha256": "c7f46e1d08005989777c21871d2db29d045199bbcc0c41982cb9d4a1444548dc"
   },
-  "preview": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/themes/desktop/frosted-glass/preview.webp",
-  "previewLight": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/themes/desktop/frosted-glass/preview-light.webp"
+  "preview": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e1a903cc59e945956652fccdcf78570c6f627931/themes/desktop/frosted-glass/preview.webp",
+  "previewLight": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e1a903cc59e945956652fccdcf78570c6f627931/themes/desktop/frosted-glass/preview-light.webp"
 }
