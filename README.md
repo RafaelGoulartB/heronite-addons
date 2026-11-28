@@ -60,15 +60,17 @@ itself; any build reads them with
 `HERONITE_THEMES_INDEX=$PWD/mirror/themes/desktop/index.json` and
 `HERONITE_CONSOLE_THEMES_INDEX=$PWD/mirror/themes/console/index.json`.
 
-## Before this repository is public
+## For maintainers
 
-- Make this repository and `heronite-addons-official` public: the app
-  reads both without a token.
-- While they are private, the workflows read the official add-ons with the
-  `ADDONS_READ_TOKEN` secret (a token that can read
-  `heronite-addons-official`); without it they fail to download.
-- Protect `main`: pull requests only, one approving review from a code
-  owner, the `check` workflow passing, no force pushes.
+- `main` takes pull requests only: the `check` workflow passes and a code
+  owner approves. After a merge, `publish` rebuilds and commits the lists.
+- Every day, `health` downloads every pinned file again and opens an issue
+  for one that is gone or changed.
 - Heronite 1.7 and 1.8 read the metadata list at
   `RafaelGoulartB/Heronite/main/extensions/metadata/index.json`: keep that
   file as a copy of `metadata/index.json` there.
+
+## Licence
+
+The scripts and the entries are under the MIT licence ([LICENSE](LICENSE)).
+Each add-on is under its own licence, in its repository.

@@ -1,6 +1,8 @@
 # A pull request: the rules of scripts/addons.py pr-check, every list built
-# from the entries. It reads only; nothing it runs comes from the pull
-# request but entries (data), and add-ons are never executed.
+# from the entries. It reads only (no secrets, a read-only token), and
+# add-ons are never executed. It runs the scripts as the pull request has
+# them: a change to scripts/ or .github/ needs a code owner's review
+# (CODEOWNERS), whatever this check says.
 name: check
 
 on:
@@ -25,6 +27,4 @@ jobs:
         env:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           BASE_REF: ${{ github.base_ref }}
-          # Only while heronite-addons-official is private.
-          GH_TOKEN: ${{ secrets.ADDONS_READ_TOKEN }}
         run: python3 scripts/addons.py pr-check --base "origin/$BASE_REF" --author "$PR_AUTHOR"
