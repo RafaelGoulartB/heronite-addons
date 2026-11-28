@@ -10,6 +10,10 @@ you add one file that points to it.
   check it with `heronite-rs theme check <folder>`, and write its package
   with `heronite-rs theme pack <folder>` (or `scripts/addons.py pack`). Commit
   the package (`<id>-<version>.heronite-theme`) or attach it to a release.
+- **A console theme**: export it from console mode and make its package
+  as [themes/console/README.md](themes/console/README.md) says, with
+  `scripts/addons.py pack`. Commit the package
+  (`<id>-<version>.heronite-console-theme`) or attach it to a release.
 - **A metadata source**: make it with
   [docs/extension/metadata.md](https://github.com/RafaelGoulartB/Heronite/blob/main/docs/extension/metadata.md).
 
@@ -17,12 +21,13 @@ Push, and note the commit (40 hex digits).
 
 ## 2. Here: your entry
 
-Add `metadata/entries/<id>.json` or `themes/desktop/entries/<id>.json`,
-named after the add-on's id. Every address names that commit
+Add `metadata/entries/<id>.json`, `themes/desktop/entries/<id>.json` or
+`themes/console/entries/<id>.json`, named after the add-on's id. Every
+address names that commit
 (`https://raw.githubusercontent.com/<you>/<repo>/<commit>/<path>`), or a
 release's file (`https://github.com/<you>/<repo>/releases/download/<tag>/<file>`).
 
-A theme:
+A desktop theme:
 
 ```json
 {
@@ -37,6 +42,9 @@ A theme:
   "previewLight": "https://raw.githubusercontent.com/your-github-login/neon-nights/<commit>/preview-light.webp"
 }
 ```
+
+A console theme has the same shape without `previewLight`; see
+[themes/console/README.md](themes/console/README.md).
 
 A metadata source:
 
@@ -61,7 +69,8 @@ colours, fields) is read from the files themselves. Do not edit
 The `check` workflow then:
 
 - downloads every file, checks its SHA-256, and checks it as Heronite does
-  (a theme's files, layouts, pictures and contrast; a source's manifest);
+  (a theme's files, layouts, pictures and contrast; a console theme's
+  `console-theme.json` and pictures; a source's manifest);
 - makes sure every address is pinned and in the repository you name;
 - for a change to an existing entry: that you are its `owner`, and that
   the version is higher than the one listed;
@@ -81,4 +90,4 @@ your entry; installed copies keep working.
 - One entry per add-on; the id never changes.
 - Only the owner (or a maintainer) changes an entry.
 - Nothing outside `*/entries/` changes without a maintainer.
-- Console themes and extensions are not accepted yet.
+- Extensions are not accepted yet.

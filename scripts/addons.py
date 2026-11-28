@@ -6,7 +6,9 @@ entry per add-on (<kind>/entries/<id>.json): who owns it, and its files by
 an address pinned to a commit (or a release) with their SHA-256. The lists
 the app reads (<kind>/index.json) are built from the entries: every file is
 downloaded, checked against its SHA-256, and checked the way the app checks
-it. A file that changes after it was approved no longer installs.
+it. A file that changes after it was approved no longer installs. The
+kinds: metadata sources (metadata), desktop themes (themes/desktop) and
+console themes (themes/console).
 
     python3 scripts/addons.py build                 write every <kind>/index.json
     python3 scripts/addons.py check                 fail when one is out of date
@@ -14,7 +16,8 @@ it. A file that changes after it was approved no longer installs.
     python3 scripts/addons.py health                download every pinned file again
     python3 scripts/addons.py mirror DIR            the lists with their files beside them,
                                                     for a Heronite on this computer
-    python3 scripts/addons.py pack FOLDER OUT_DIR   a theme's package (always the same bytes)
+    python3 scripts/addons.py pack FOLDER OUT_DIR   a theme's package, desktop or console
+                                                    (always the same bytes)
     python3 scripts/addons.py pin --repo PATH KIND ID
                                                     point an entry at that clone's current commit
 
@@ -54,15 +57,18 @@ def load(name):
 
 
 THEMES = load("themes_desktop")
+CONSOLE = load("themes_console")
 METADATA = load("metadata")
 
-# The kinds of add-on with a list. Console themes (themes/console) and
-# extensions (extensions) are reserved: their folders say so, and they get
-# a kind here once Heronite can install them.
+# The kinds of add-on with a list. Extensions (extensions) are reserved:
+# their folder says so, and they get a kind here once Heronite can run them.
 KINDS = {
     "metadata": {"dir": "metadata", "type": "metadata", "key": "extensions"},
     "themes": {"dir": "themes/desktop", "type": "themes", "key": "themes"},
+    "console": {"dir": "themes/console", "type": "console-themes", "key": "themes"},
 }
+# What an entry names besides its id, owner and repository.
+ENTRY_FILES = {"metadata": {"files"}, "themes": {"package", "preview", "previewLight"}, "console": {"package", "preview"}}
 
 # Where an add-on's files may be: the big forges, by an address that names
 # a commit (or a release), so what was reviewed is what is served.
@@ -231,7 +237,7 @@ def check_entry(kind, eid, e):
     """The entry's own shape: who owns it, and its files' pinned addresses
     in its repository."""
     where = f"{KINDS[kind]['dir']}/entries/{eid}.json"
-    allowed = {"id", "owner", "repository"} | ({"files"} if kind == "metadata" else {"package", "preview", "previewLight"})
+    allowed = {"id", "owner", "repository"} | ENTRY_FILES[kind]
     if not isinstance(e, dict) or set(e) - allowed:
         fail(f"{where}: unknown keys {sorted(set(e) - allowed)}; an entry has {sorted(allowed)}")
     if e.get("id") != eid or not ID.match(eid) or not 2 <= len(eid) <= 40:
@@ -348,7 +354,29 @@ def build_theme(eid, e, tmp):
     return out, blobs
 
 
-BUILDERS = {"metadata": build_metadata, "themes": build_theme}
+def build_console(eid, e, tmp):
+    package = checked(e["package"]["url"], e["package"]["sha256"], LIMIT["package"])
+    folder = tmp / eid
+    folder.mkdir()
+    for name, data in kind_checks(CONSOLE.unzip, package):
+        (folder / name).parent.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_bytes(data)
+    out = kind_checks(CONSOLE.entry, folder, "https://example.org/", "https://example.org/", None)
+    file_name = PurePosixPath(urllib.parse.urlsplit(e["package"]["url"]).path).name
+    if file_name != f"{eid}-{out['version']}{CONSOLE.SUFFIX}":
+        fail(f"{eid}: name its package {eid}-{out['version']}{CONSOLE.SUFFIX}, not {file_name}")
+    picture = fetch(e["preview"], LIMIT["preview"])
+    if picture != (folder / CONSOLE.PREVIEW).read_bytes():
+        fail(f"{eid}: {e['preview']} is not the {CONSOLE.PREVIEW} of its package")
+    out["preview"] = ref(e["preview"], picture)
+    out["package"] = ref(e["package"]["url"], package)
+    # Its folder, where its preview is (the package may sit elsewhere).
+    out["repo"] = source_page(e, e["preview"])
+    # Where a list on this computer keeps them (ConsoleLists::prepare, load_preview).
+    return out, {f"packages/{file_name}": package, f"{eid}/{CONSOLE.PREVIEW}": picture}
+
+
+BUILDERS = {"metadata": build_metadata, "themes": build_theme, "console": build_console}
 
 
 def build(kind):
@@ -367,6 +395,9 @@ def build(kind):
             items.append(out)
             blobs.update(files)
     index = {"index": 1, "type": KINDS[kind]["type"], "name": "Heronite", KINDS[kind]["key"]: items}
+    if kind == "console":
+        # As the app reads it: one wrong entry would refuse the whole list.
+        kind_checks(CONSOLE.check_index, index)
     return index, blobs
 
 
@@ -478,7 +509,7 @@ def cmd_pr_check(args):
     changed = [ln.split("\t") for ln in git("diff", "--name-status", "--no-renames", f"{args.base}...HEAD").splitlines() if ln]
     touched = {}
     for status, path in changed:
-        m = re.fullmatch(r"(metadata|themes/desktop)/entries/([^/]+)\.json", path)
+        m = re.fullmatch(r"(metadata|themes/desktop|themes/console)/entries/([^/]+)\.json", path)
         if not m:
             if not is_maintainer:
                 problems.append(f"`{path}`: only a maintainer changes anything but an entry")
@@ -515,7 +546,7 @@ def cmd_pr_check(args):
                 problems.append(f"{eid}: version {item['version']} must be greater than the published {before['version']}")
             line = f"- **{eid}** ({kind}): " + (f"{before['version']} → {item['version']}" if before else f"new, {item['version']}")
             line += f", by {new['owner']}, from {new['repository']}"
-            if old is not None and kind == "themes":
+            if old is not None and kind in ("themes", "console"):
                 a, b = pinned(old["package"]["url"]), pinned(new["package"]["url"])
                 if a[0] == b[0] == "github.com" and a[1] == b[1] and a[2] != b[2] and not a[2].startswith("tag:") and not b[2].startswith("tag:"):
                     line += f" ([what changed](https://github.com/{b[1]}/compare/{a[2]}...{b[2]}))"
@@ -536,9 +567,15 @@ def cmd_pr_check(args):
 
 def cmd_pack(args):
     folder = Path(args.folder).resolve()
-    manifest = tomllib.loads((folder / "theme.toml").read_text(encoding="utf-8"))
-    data = THEMES.pack(folder)
-    out = Path(args.out_dir) / f"{manifest['id']}-{manifest['version']}{THEMES.SUFFIX}"
+    if (folder / CONSOLE.MANIFEST).is_file():
+        # Checked first, as the app's pack does: a package it would refuse is not written.
+        info = kind_checks(CONSOLE.check, kind_checks(CONSOLE.read_folder, folder))
+        data = kind_checks(CONSOLE.pack, folder)
+        out = Path(args.out_dir) / f"{info['id']}-{info['version']}{CONSOLE.SUFFIX}"
+    else:
+        manifest = tomllib.loads((folder / "theme.toml").read_text(encoding="utf-8"))
+        data = THEMES.pack(folder)
+        out = Path(args.out_dir) / f"{manifest['id']}-{manifest['version']}{THEMES.SUFFIX}"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(data)
     print(f"wrote {out} (sha256 {hashlib.sha256(data).hexdigest()})")
@@ -566,9 +603,12 @@ def cmd_pin(args):
             f["sha256"] = hashlib.sha256(blob(file_path)).hexdigest()
     else:
         theme_dir = str(PurePosixPath(pinned(e["preview"])[3]).parent)
-        version = tomllib.loads(blob(f"{theme_dir}/theme.toml").decode())["version"]
+        if kind == "console":
+            version, suffix = json.loads(blob(f"{theme_dir}/{CONSOLE.MANIFEST}").decode())["version"].strip(), CONSOLE.SUFFIX
+        else:
+            version, suffix = tomllib.loads(blob(f"{theme_dir}/theme.toml").decode())["version"], THEMES.SUFFIX
         packages = str(PurePosixPath(pinned(e["package"]["url"])[3]).parent)
-        e["package"]["url"], file_path = moved(e["package"]["url"], f"{packages}/{eid}-{version}{THEMES.SUFFIX}")
+        e["package"]["url"], file_path = moved(e["package"]["url"], f"{packages}/{eid}-{version}{suffix}")
         e["package"]["sha256"] = hashlib.sha256(blob(file_path)).hexdigest()
         for key in ("preview", "previewLight"):
             if key in e:

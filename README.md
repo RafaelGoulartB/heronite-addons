@@ -1,7 +1,8 @@
 # Heronite add-ons
 
 The list of add-ons Heronite shows as its own: what appears in **Get more
-sources** (metadata) and **☰ → Themes → Get more themes** (desktop themes).
+sources** (metadata), **☰ → Themes → Get more themes** (desktop themes) and
+console mode's **Get more themes** (console themes).
 
 This repository holds **no add-on's code**. Each add-on lives in its
 author's repository; here it has one small entry that says who owns it and
@@ -17,7 +18,7 @@ the pinned commit), and the app's gallery links to it.
 | --- | --- | --- | --- |
 | Metadata sources | [`metadata/`](metadata) | `metadata/index.json` | open |
 | Desktop themes | [`themes/desktop/`](themes/desktop) | `themes/desktop/index.json` | open |
-| Console themes | [`themes/console/`](themes/console) | — | reserved |
+| Console themes | [`themes/console/`](themes/console) | `themes/console/index.json` | open |
 | Extensions | [`extensions/`](extensions) | — | reserved |
 
 ```text
@@ -44,7 +45,7 @@ python3 scripts/addons.py build                 # rebuild every <kind>/index.jso
 python3 scripts/addons.py check                 # fail when one is out of date
 python3 scripts/addons.py health                # download every pinned file again
 python3 scripts/addons.py mirror mirror         # the lists with their files beside them
-python3 scripts/addons.py pack FOLDER OUT_DIR   # a theme's package, always the same bytes
+python3 scripts/addons.py pack FOLDER OUT_DIR   # a theme's package (desktop or console), always the same bytes
 python3 scripts/addons.py pin --repo PATH KIND ID   # point an entry at a clone's current commit
 ```
 
@@ -55,8 +56,9 @@ network (`git show <commit>:<path>`); `GH_TOKEN` reads private repositories.
 writes the lists with every file beside them under `mirror/` (ignored by
 git). A debug build of Heronite next to this repository reads them by
 itself; any build reads them with
-`HERONITE_EXTENSIONS_INDEX=$PWD/mirror/metadata/index.json` and
-`HERONITE_THEMES_INDEX=$PWD/mirror/themes/desktop/index.json`.
+`HERONITE_EXTENSIONS_INDEX=$PWD/mirror/metadata/index.json`,
+`HERONITE_THEMES_INDEX=$PWD/mirror/themes/desktop/index.json` and
+`HERONITE_CONSOLE_THEMES_INDEX=$PWD/mirror/themes/console/index.json`.
 
 ## Before this repository is public
 
