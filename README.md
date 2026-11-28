@@ -63,7 +63,9 @@ itself; any build reads them with
 ## For maintainers
 
 - `main` takes pull requests only: the `check` workflow passes and a code
-  owner approves. After a merge, `publish` rebuilds and commits the lists.
+  owner approves. After a merge, `publish` rebuilds and commits the lists,
+  pushing with a deploy key (secret `PUBLISH_DEPLOY_KEY`), the only one
+  allowed to push to `main` directly.
 - Every day, `health` downloads every pinned file again and opens an issue
   for one that is gone or changed.
 - Heronite 1.7 and 1.8 read the metadata list at

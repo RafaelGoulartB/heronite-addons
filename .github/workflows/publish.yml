@@ -19,7 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # The deploy key may push to the protected main; the workflow's own
+      # token may not.
       - uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.PUBLISH_DEPLOY_KEY }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
