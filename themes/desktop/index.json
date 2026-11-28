@@ -6,7 +6,7 @@
     {
       "id": "bento-grid",
       "name": "Bento Grid",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "api": 1,
       "kind": "desktop",
       "author": "Heronite",
@@ -61,21 +61,21 @@
         "shell"
       ],
       "preview": {
-        "url": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/themes/desktop/bento-grid/preview.webp",
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/desktop/bento-grid/preview.webp",
         "sha256": "072fd8579f1f25f62f621c32bd5184255c3283d3e8431f399926fb37f9f69d8b",
         "size": 84798
       },
       "previewLight": {
-        "url": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/themes/desktop/bento-grid/preview-light.webp",
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/desktop/bento-grid/preview-light.webp",
         "sha256": "85263cbbc23b59af0bb8baa1c12c72223c7f636405108842bc174ad9b18269c3",
         "size": 83078
       },
       "package": {
-        "url": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/themes/desktop/packages/bento-grid-1.0.0.heronite-theme",
-        "sha256": "dfbe05064476b178ce6d0238676fdd9f74f9360220aff9a588fcf05657296f83",
-        "size": 175879
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/desktop/packages/bento-grid-1.0.1.heronite-theme",
+        "sha256": "110ced7abad881294246588a485c4a1eb0cd90a06165db8ceb13c8b7fc44bc12",
+        "size": 175923
       },
-      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/themes/desktop/bento-grid"
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/desktop/bento-grid"
     },
     {
       "id": "classic-client",
