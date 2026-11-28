@@ -1,0 +1,10 @@
+{
+  "id": "green-arc",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/console/packages/green-arc-1.0.0.heronite-console-theme",
+    "sha256": "14fbb852f5d9a68698086e5f627d380bd86c782a2741033525b48ecdea294bdd"
+  },
+  "preview": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/console/green-arc/preview.webp"
+}

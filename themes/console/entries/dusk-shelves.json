@@ -1,0 +1,10 @@
+{
+  "id": "dusk-shelves",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/console/packages/dusk-shelves-1.0.0.heronite-console-theme",
+    "sha256": "a48a48ec2f9c5b6d4d9835f6a97facb52adc0da3f747667b52120c90ccaf810d"
+  },
+  "preview": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/console/dusk-shelves/preview.webp"
+}

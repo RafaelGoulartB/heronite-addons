@@ -2,5 +2,66 @@
   "index": 1,
   "type": "console-themes",
   "name": "Heronite",
-  "themes": []
+  "themes": [
+    {
+      "id": "dusk-shelves",
+      "name": "Dusk Shelves",
+      "version": "1.0.0",
+      "format": 1,
+      "author": "Heronite",
+      "license": "MIT",
+      "homepage": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/themes/console/dusk-shelves",
+      "description": "Shelves of covers over each game's own art, in the amber and plum of dusk, with a cover grid for the whole library. A small example of a console theme package.",
+      "tags": [
+        "dark",
+        "warm",
+        "shelves",
+        "example"
+      ],
+      "layouts": [
+        "shelves",
+        "grid"
+      ],
+      "preview": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/console/dusk-shelves/preview.webp",
+        "sha256": "0a2241186a2f4481bd52c84a02aef15e434a7563c44221145ff36ad1a9501e05",
+        "size": 74368
+      },
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/console/packages/dusk-shelves-1.0.0.heronite-console-theme",
+        "sha256": "a48a48ec2f9c5b6d4d9835f6a97facb52adc0da3f747667b52120c90ccaf810d",
+        "size": 76863
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/console/dusk-shelves"
+    },
+    {
+      "id": "green-arc",
+      "name": "Green Arc",
+      "version": "1.0.0",
+      "format": 1,
+      "author": "Heronite",
+      "license": "MIT",
+      "homepage": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/themes/console/green-arc",
+      "description": "Inspired by the Xbox 360 game library: covers in green cases on a wide arc, the centre one large over its reflection, a silver plate with its name and place, the buttons in their colours, on charcoal.",
+      "tags": [
+        "dark",
+        "carousel",
+        "retro"
+      ],
+      "layouts": [
+        "carousel"
+      ],
+      "preview": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/console/green-arc/preview.webp",
+        "sha256": "e3016b91150b38a3d8dbc3c7e0734c4cb960c4b4abbead3c86fd2cb6d7cf1d61",
+        "size": 57062
+      },
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/console/packages/green-arc-1.0.0.heronite-console-theme",
+        "sha256": "14fbb852f5d9a68698086e5f627d380bd86c782a2741033525b48ecdea294bdd",
+        "size": 59636
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/console/green-arc"
+    }
+  ]
 }
