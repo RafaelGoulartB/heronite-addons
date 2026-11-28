@@ -4,7 +4,8 @@
 the gallery shows, and its two files (source.toml, source.js) are named by
 address, SHA-256 and size. addons.py runs entry() on the files it
 downloaded and checked, and keeps their pinned addresses. The format is
-described in Heronite's docs/EXTENSIONS.md ("Lists of extensions").
+described in Heronite's docs/extension/metadata-reference.md ("Lists of
+extensions").
 
 Run alone, it builds a list from the source folders next to it, as it did
 in Heronite's repository. No third-party packages.
