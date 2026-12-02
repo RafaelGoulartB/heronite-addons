@@ -1,8 +1,9 @@
 # Heronite add-ons
 
 The list of add-ons Heronite shows as its own: what appears in **Get more
-sources** (metadata), **☰ → Themes → Get more themes** (desktop themes) and
-console mode's **Get more themes** (console themes).
+sources** (metadata), **☰ → Add-ons → Themes → Get more themes** (desktop
+themes), console mode's **Get more themes** (console themes) and **☰ →
+Add-ons → Extensions → Browse** (extensions).
 
 This repository holds **no add-on's code**. Each add-on lives in its
 author's repository; here it has one small entry that says who owns it and
@@ -19,13 +20,14 @@ the pinned commit), and the app's gallery links to it.
 | Metadata sources | [`metadata/`](metadata) | `metadata/index.json` | open |
 | Desktop themes | [`themes/desktop/`](themes/desktop) | `themes/desktop/index.json` | open |
 | Console themes | [`themes/console/`](themes/console) | `themes/console/index.json` | open |
-| Extensions | [`extensions/`](extensions) | — | reserved |
+| Extensions | [`extensions/`](extensions) | `extensions/index.json` | open |
 
 ```text
 <kind>/entries/<id>.json   one entry per add-on: owner, repository, pinned files
 <kind>/index.json          the list the app reads (built from the entries; never edited by hand)
 scripts/addons.py          builds and checks the lists
 scripts/kinds/             the checks of each kind, as the app makes them
+extensions/revoked.json    the extensions' kill switch (maintainers only)
 ```
 
 The add-ons made by the Heronite project are in
@@ -46,6 +48,7 @@ python3 scripts/addons.py check                 # fail when one is out of date
 python3 scripts/addons.py health                # download every pinned file again
 python3 scripts/addons.py mirror mirror         # the lists with their files beside them
 python3 scripts/addons.py pack FOLDER OUT_DIR   # a theme's package (desktop or console), always the same bytes
+heronite-rs ext pack FOLDER OUT_DIR             # an extension's package, always the same bytes
 python3 scripts/addons.py pin --repo PATH KIND ID   # point an entry at a clone's current commit
 ```
 
@@ -57,8 +60,9 @@ writes the lists with every file beside them under `mirror/` (ignored by
 git). A debug build of Heronite next to this repository reads them by
 itself; any build reads them with
 `HERONITE_EXTENSIONS_INDEX=$PWD/mirror/metadata/index.json`,
-`HERONITE_THEMES_INDEX=$PWD/mirror/themes/desktop/index.json` and
-`HERONITE_CONSOLE_THEMES_INDEX=$PWD/mirror/themes/console/index.json`.
+`HERONITE_THEMES_INDEX=$PWD/mirror/themes/desktop/index.json`,
+`HERONITE_CONSOLE_THEMES_INDEX=$PWD/mirror/themes/console/index.json` and
+`HERONITE_GENERAL_EXTENSIONS_INDEX=$PWD/mirror/extensions/index.json`.
 
 ## For maintainers
 
@@ -68,6 +72,17 @@ itself; any build reads them with
   allowed to push to `main` directly.
 - Every day, `health` downloads every pinned file again and opens an issue
   for one that is gone or changed.
+- **Revoking an extension** (it leaks data, it breaks Heronite): add it to
+  [`extensions/revoked.json`](extensions/revoked.json) and merge.
+  Once Heronite reads the list again it neither installs nor starts the
+  versions named, and shows why in its list of installed extensions:
+
+  ```json
+  [{ "id": "acme-rss", "versions": ["1.0.0"], "reason": "It sent the library to a third party." }]
+  ```
+
+  Without `versions`, every version is revoked. Removing the entry as well
+  takes it out of the gallery.
 - Heronite 1.7 and 1.8 read the metadata list at
   `RafaelGoulartB/Heronite/main/extensions/metadata/index.json`: keep that
   file as a copy of `metadata/index.json` there.
