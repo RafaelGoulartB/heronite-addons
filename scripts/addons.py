@@ -7,8 +7,8 @@ an address pinned to a commit (or a release) with their SHA-256. The lists
 the app reads (<kind>/index.json) are built from the entries: every file is
 downloaded, checked against its SHA-256, and checked the way the app checks
 it. A file that changes after it was approved no longer installs. The
-kinds: metadata sources (metadata), desktop themes (themes/desktop) and
-console themes (themes/console).
+kinds: metadata sources (metadata), desktop themes (themes/desktop),
+console themes (themes/console) and extensions (extensions).
 
     python3 scripts/addons.py build                 write every <kind>/index.json
     python3 scripts/addons.py check                 fail when one is out of date
@@ -17,7 +17,8 @@ console themes (themes/console).
     python3 scripts/addons.py mirror DIR            the lists with their files beside them,
                                                     for a Heronite on this computer
     python3 scripts/addons.py pack FOLDER OUT_DIR   a theme's package, desktop or console
-                                                    (always the same bytes)
+                                                    (always the same bytes; an extension's
+                                                    is heronite-rs ext pack)
     python3 scripts/addons.py pin --repo PATH KIND ID
                                                     point an entry at that clone's current commit
 
@@ -59,16 +60,25 @@ def load(name):
 THEMES = load("themes_desktop")
 CONSOLE = load("themes_console")
 METADATA = load("metadata")
+EXTENSIONS = load("extensions")
 
-# The kinds of add-on with a list. Extensions (extensions) are reserved:
-# their folder says so, and they get a kind here once Heronite can run them.
+# The kinds of add-on with a list.
 KINDS = {
     "metadata": {"dir": "metadata", "type": "metadata", "key": "extensions"},
     "themes": {"dir": "themes/desktop", "type": "themes", "key": "themes"},
     "console": {"dir": "themes/console", "type": "console-themes", "key": "themes"},
+    "extensions": {"dir": "extensions", "type": "extensions", "key": "extensions"},
 }
 # What an entry names besides its id, owner and repository.
-ENTRY_FILES = {"metadata": {"files"}, "themes": {"package", "preview", "previewLight"}, "console": {"package", "preview"}}
+ENTRY_FILES = {
+    "metadata": {"files"},
+    "themes": {"package", "preview", "previewLight"},
+    "console": {"package", "preview"},
+    "extensions": {"package"},
+}
+# The extensions' kill switch, kept by the maintainers: a version it names
+# is neither installed nor started by Heronite.
+REVOKED = ROOT / "extensions" / "revoked.json"
 
 # Where an add-on's files may be: the big forges, by an address that names
 # a commit (or a release), so what was reviewed is what is served.
@@ -79,7 +89,7 @@ ID = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LOGIN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
 VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$")
 
-LIMIT = {"source.toml": 64 * KB, "source.js": 512 * KB, "package": 16 * MB, "preview": 512 * KB}
+LIMIT = {"source.toml": 64 * KB, "source.js": 512 * KB, "package": 16 * MB, "preview": 512 * KB, "extension": 48 * MB}
 # What a theme's package may hold (as the app reads it), and how much.
 PACKAGE_FILE = re.compile(
     r"^(theme\.toml|README\.md|LICENSE(\.md|\.txt)?|preview(-light)?\.webp|layouts/(shell|focus|card|drawer)\.xml"
@@ -259,6 +269,8 @@ def check_entry(kind, eid, e):
         if not isinstance(files, dict) or set(files) != {"source.toml", "source.js"}:
             fail(f"{where}: files names source.toml and source.js")
         urls = [file_ref(n, files[n]) for n in ("source.toml", "source.js")]
+    elif kind == "extensions":
+        urls.append(file_ref("package", e.get("package")))
     else:
         urls.append(file_ref("package", e.get("package")))
         for key in ("preview", "previewLight"):
@@ -376,7 +388,20 @@ def build_console(eid, e, tmp):
     return out, {f"packages/{file_name}": package, f"{eid}/{CONSOLE.PREVIEW}": picture}
 
 
-BUILDERS = {"metadata": build_metadata, "themes": build_theme, "console": build_console}
+def build_extension(eid, e, tmp):
+    package = checked(e["package"]["url"], e["package"]["sha256"], LIMIT["extension"])
+    out, _ = kind_checks(EXTENSIONS.entry, package)
+    file_name = PurePosixPath(urllib.parse.urlsplit(e["package"]["url"]).path).name
+    if file_name != f"{eid}-{out['version']}{EXTENSIONS.SUFFIX}":
+        fail(f"{eid}: name its package {eid}-{out['version']}{EXTENSIONS.SUFFIX}, not {file_name}")
+    out["package"] = ref(e["package"]["url"], package)
+    # The folder of its package at the approved commit (or the release).
+    out["repo"] = source_page(e, e["package"]["url"])
+    # Where a list on this computer keeps it (ListLocation::File).
+    return out, {f"{eid}{EXTENSIONS.SUFFIX}": package}
+
+
+BUILDERS = {"metadata": build_metadata, "themes": build_theme, "console": build_console, "extensions": build_extension}
 
 
 def build(kind):
@@ -395,10 +420,22 @@ def build(kind):
             items.append(out)
             blobs.update(files)
     index = {"index": 1, "type": KINDS[kind]["type"], "name": "Heronite", KINDS[kind]["key"]: items}
+    if kind == "extensions":
+        index = {"type": "extensions", "version": 1, "name": "Heronite", "revoked": revoked(), "extensions": items}
     if kind == "console":
         # As the app reads it: one wrong entry would refuse the whole list.
         kind_checks(CONSOLE.check_index, index)
     return index, blobs
+
+
+def revoked():
+    if not REVOKED.exists():
+        return []
+    try:
+        data = json.loads(REVOKED.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        fail(f"extensions/revoked.json: not JSON ({e})")
+    return kind_checks(EXTENSIONS.check_revoked, data)
 
 
 def text(index):
@@ -487,6 +524,8 @@ def cmd_health(args):
                 if kind == "metadata":
                     for f in e["files"].values():
                         checked(f["url"], f["sha256"], max(LIMIT["source.toml"], LIMIT["source.js"]))
+                elif kind == "extensions":
+                    checked(e["package"]["url"], e["package"]["sha256"], LIMIT["extension"])
                 else:
                     checked(e["package"]["url"], e["package"]["sha256"], LIMIT["package"])
                     for key in ("preview", "previewLight"):
@@ -509,7 +548,7 @@ def cmd_pr_check(args):
     changed = [ln.split("\t") for ln in git("diff", "--name-status", "--no-renames", f"{args.base}...HEAD").splitlines() if ln]
     touched = {}
     for status, path in changed:
-        m = re.fullmatch(r"(metadata|themes/desktop|themes/console)/entries/([^/]+)\.json", path)
+        m = re.fullmatch(r"(metadata|themes/desktop|themes/console|extensions)/entries/([^/]+)\.json", path)
         if not m:
             if not is_maintainer:
                 problems.append(f"`{path}`: only a maintainer changes anything but an entry")
@@ -546,7 +585,7 @@ def cmd_pr_check(args):
                 problems.append(f"{eid}: version {item['version']} must be greater than the published {before['version']}")
             line = f"- **{eid}** ({kind}): " + (f"{before['version']} → {item['version']}" if before else f"new, {item['version']}")
             line += f", by {new['owner']}, from {new['repository']}"
-            if old is not None and kind in ("themes", "console"):
+            if old is not None and kind in ("themes", "console", "extensions"):
                 a, b = pinned(old["package"]["url"]), pinned(new["package"]["url"])
                 if a[0] == b[0] == "github.com" and a[1] == b[1] and a[2] != b[2] and not a[2].startswith("tag:") and not b[2].startswith("tag:"):
                     line += f" ([what changed](https://github.com/{b[1]}/compare/{a[2]}...{b[2]}))"
@@ -567,6 +606,8 @@ def cmd_pr_check(args):
 
 def cmd_pack(args):
     folder = Path(args.folder).resolve()
+    if (folder / EXTENSIONS.MANIFEST).is_file():
+        fail("an extension's package is written by Heronite: heronite-rs ext pack FOLDER OUT_DIR")
     if (folder / CONSOLE.MANIFEST).is_file():
         # Checked first, as the app's pack does: a package it would refuse is not written.
         info = kind_checks(CONSOLE.check, kind_checks(CONSOLE.read_folder, folder))
@@ -601,6 +642,21 @@ def cmd_pin(args):
         for f in e["files"].values():
             f["url"], file_path = moved(f["url"])
             f["sha256"] = hashlib.sha256(blob(file_path)).hexdigest()
+    elif kind == "extensions":
+        # The highest version of its package in the folder its entry names.
+        packages = str(PurePosixPath(pinned(e["package"]["url"])[3]).parent)
+        names = git("ls-tree", "--name-only", commit, f"{packages}/", cwd=clone).split()
+        found = []
+        for name in names:
+            stem = PurePosixPath(name).name
+            if stem.startswith(f"{eid}-") and stem.endswith(EXTENSIONS.SUFFIX):
+                key = version_key(stem[len(eid) + 1 : -len(EXTENSIONS.SUFFIX)])
+                if key is not None:
+                    found.append((key, name))
+        if not found:
+            fail(f"{packages}/ at {commit[:12]} holds no {eid}-<version>{EXTENSIONS.SUFFIX}")
+        e["package"]["url"], file_path = moved(e["package"]["url"], max(found)[1])
+        e["package"]["sha256"] = hashlib.sha256(blob(file_path)).hexdigest()
     else:
         theme_dir = str(PurePosixPath(pinned(e["preview"])[3]).parent)
         if kind == "console":
