@@ -1,0 +1,9 @@
+{
+  "id": "steam-news",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e011001d5bd3f3c816c3aa08c91a3a26ef778a39/extensions/packages/steam-news-1.0.0.heronite-ext",
+    "sha256": "8e7fd3c96bbbd7a15bb9ffe4571c75cdba56355fc217fe4299428ffe6a19e6c9"
+  }
+}
