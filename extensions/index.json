@@ -1,0 +1,110 @@
+{
+  "type": "extensions",
+  "version": 1,
+  "name": "Heronite",
+  "revoked": [],
+  "extensions": [
+    {
+      "id": "boot-video",
+      "name": "Boot Video",
+      "version": "1.0.1",
+      "api": 1,
+      "author": "Heronite",
+      "description": "Plays an intro video when Heronite starts, like a console booting up. Any key, click or controller button skips it.",
+      "os": [],
+      "hosts": [],
+      "permissionsDigest": "506bf8994e601d7f56adcaff5007d8767f887cfba9512df37a4d5d7fa59cdcf1",
+      "riskSummary": {
+        "level": "low",
+        "items": [
+          {
+            "level": "low",
+            "title": "Reads a file you choose"
+          }
+        ]
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/boot-video",
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e011001d5bd3f3c816c3aa08c91a3a26ef778a39/extensions/packages/boot-video-1.0.1.heronite-ext",
+        "sha256": "02562d4bd56c78cb01989fcd77e946fdfc2b97e598c3aaa48f916cf1587a0259",
+        "size": 332613
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/e011001d5bd3f3c816c3aa08c91a3a26ef778a39/extensions/packages"
+    },
+    {
+      "id": "library-exporter",
+      "name": "Library Exporter",
+      "version": "1.0.0",
+      "api": 1,
+      "author": "Heronite",
+      "description": "Exports your library to a CSV, JSON or HTML file: titles, stores, platforms, statuses, categories, ratings and play time.",
+      "os": [],
+      "hosts": [],
+      "permissionsDigest": "e87c741c30c01db97dfc9586801afe456d7f8128f870ce44c6e56c38b1101aca",
+      "riskSummary": {
+        "level": "low",
+        "items": [
+          {
+            "level": "low",
+            "title": "Saves files where you choose"
+          },
+          {
+            "level": "low",
+            "title": "Reads your library's games (titles, platforms, statuses)"
+          },
+          {
+            "level": "low",
+            "title": "Reads how long you played each game"
+          }
+        ]
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/library-exporter",
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e011001d5bd3f3c816c3aa08c91a3a26ef778a39/extensions/packages/library-exporter-1.0.0.heronite-ext",
+        "sha256": "4d41c29ba9dce2f973aff1e6a7aca86bad2fc638f495df2141ea0cd9b21137a4",
+        "size": 20567
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/e011001d5bd3f3c816c3aa08c91a3a26ef778a39/extensions/packages"
+    },
+    {
+      "id": "steam-news",
+      "name": "Steam News",
+      "version": "1.0.0",
+      "api": 1,
+      "author": "Heronite",
+      "description": "The latest news and patch notes of your games from Steam, on each game's page, and an \"Updated\" badge on the cards of games patched lately.",
+      "os": [],
+      "hosts": [
+        "api.steampowered.com"
+      ],
+      "permissionsDigest": "0aeded532d5a666380c61df2fcee017f0ddc6ca2fbafe18a683b11506553a0c2",
+      "riskSummary": {
+        "level": "medium",
+        "items": [
+          {
+            "level": "medium",
+            "title": "Connects to api.steampowered.com"
+          },
+          {
+            "level": "low",
+            "title": "Reads your library's games (titles, platforms, statuses)"
+          },
+          {
+            "level": "low",
+            "title": "Runs in the background every 30 minutes"
+          }
+        ]
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/steam-news",
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e011001d5bd3f3c816c3aa08c91a3a26ef778a39/extensions/packages/steam-news-1.0.0.heronite-ext",
+        "sha256": "8e7fd3c96bbbd7a15bb9ffe4571c75cdba56355fc217fe4299428ffe6a19e6c9",
+        "size": 25247
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/e011001d5bd3f3c816c3aa08c91a3a26ef778a39/extensions/packages"
+    }
+  ]
+}
