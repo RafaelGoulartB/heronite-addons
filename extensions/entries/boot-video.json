@@ -3,7 +3,7 @@
   "owner": "RafaelGoulartB",
   "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
   "package": {
-    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e011001d5bd3f3c816c3aa08c91a3a26ef778a39/extensions/packages/boot-video-1.0.1.heronite-ext",
-    "sha256": "02562d4bd56c78cb01989fcd77e946fdfc2b97e598c3aaa48f916cf1587a0259"
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/c4b4edced0f40fe68e23da742441e4efad73f21e/extensions/packages/boot-video-1.0.2.heronite-ext",
+    "sha256": "30a77d93da1724ef75d229052e2bfe57ad4ccf7ec282e4914ce0879b5cb0585d"
   }
 }
