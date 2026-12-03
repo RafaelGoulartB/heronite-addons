@@ -3,7 +3,7 @@
   "owner": "RafaelGoulartB",
   "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
   "package": {
-    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e011001d5bd3f3c816c3aa08c91a3a26ef778a39/extensions/packages/library-exporter-1.0.0.heronite-ext",
-    "sha256": "4d41c29ba9dce2f973aff1e6a7aca86bad2fc638f495df2141ea0cd9b21137a4"
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/c4b4edced0f40fe68e23da742441e4efad73f21e/extensions/packages/library-exporter-1.0.1.heronite-ext",
+    "sha256": "971308c5ed6357aab61702c92ffea2b79fcf168ceb5f9154b4639163442531dc"
   }
 }
