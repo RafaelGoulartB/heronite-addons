@@ -220,6 +220,7 @@ def summary(m):
     p = m.get("permissions", {})
     net, files, lib = p.get("network", {}), p.get("files", {}), p.get("library", {})
     launch, auth, images, ui = p.get("launch", {}), p.get("auth", {}), p.get("images", {}), p.get("ui", {})
+    system = p.get("system", {})
     out = []
     for h in net.get("hosts", []):
         host, subdomains, _ = host_rule(h)
@@ -293,6 +294,8 @@ def summary(m):
         out.append((LOW, "Makes pictures from your games' art"))
     if images.get("palette"):
         out.append((LOW, "Reads colours from your games' art"))
+    if system.get("hardware"):
+        out.append((MEDIUM, "Reads what this computer is"))
     if "background" in p:
         b = p["background"]
         out.append((LOW, f"Runs in the background every {duration_text(b.get('every', ''))}"))
