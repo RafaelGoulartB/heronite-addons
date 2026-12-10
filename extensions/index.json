@@ -73,6 +73,40 @@
       "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/c4b4edced0f40fe68e23da742441e4efad73f21e/extensions/packages"
     },
     {
+      "id": "players-now",
+      "name": "Players Now",
+      "version": "1.0.0",
+      "api": 1,
+      "author": "Heronite",
+      "description": "How many people are playing a game on Steam right now, on the game's page.",
+      "os": [],
+      "hosts": [
+        "api.steampowered.com"
+      ],
+      "permissionsDigest": "ff22b9a7add7fdf7d1e5687cec6680fb1550b1d3dfa600ed7480340810e16ea4",
+      "riskSummary": {
+        "level": "medium",
+        "items": [
+          {
+            "level": "medium",
+            "title": "Connects to api.steampowered.com"
+          },
+          {
+            "level": "low",
+            "title": "Reads your library's games (titles, platforms, statuses)"
+          }
+        ]
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/players-now",
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/0c7376f9fcfefa78b11621e82212456a06f11f5f/extensions/packages/players-now-1.0.0.heronite-ext",
+        "sha256": "30ce4902b7a5d31a5b1b5ac4ae584a304700b88ef39a6dff4a0d9bbfebc63fbc",
+        "size": 15858
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/0c7376f9fcfefa78b11621e82212456a06f11f5f/extensions/packages"
+    },
+    {
       "id": "steam-news",
       "name": "Steam News",
       "version": "1.0.2",
