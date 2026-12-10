@@ -1,0 +1,9 @@
+{
+  "id": "pc-check",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/69a4bc587aa578099425d0190246e475bfa7270b/extensions/packages/pc-check-1.0.0.heronite-ext",
+    "sha256": "945e0112acd19d332600223a3b5d74dc9f0ef28fd150b0cc76e41367d7e8f9a7"
+  }
+}
