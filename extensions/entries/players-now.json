@@ -1,0 +1,9 @@
+{
+  "id": "players-now",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/0c7376f9fcfefa78b11621e82212456a06f11f5f/extensions/packages/players-now-1.0.0.heronite-ext",
+    "sha256": "30ce4902b7a5d31a5b1b5ac4ae584a304700b88ef39a6dff4a0d9bbfebc63fbc"
+  }
+}
