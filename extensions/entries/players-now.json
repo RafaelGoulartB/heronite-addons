@@ -3,7 +3,7 @@
   "owner": "RafaelGoulartB",
   "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
   "package": {
-    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/ec9da42fbcf5cea130c787bd9220c2e630d4a284/extensions/packages/players-now-1.0.0.heronite-ext",
-    "sha256": "9cd2615ca766a7b269317bf79fc3ef75de4edb2d0c01aa97125f6ebf0d59152b"
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/0c7376f9fcfefa78b11621e82212456a06f11f5f/extensions/packages/players-now-1.0.0.heronite-ext",
+    "sha256": "30ce4902b7a5d31a5b1b5ac4ae584a304700b88ef39a6dff4a0d9bbfebc63fbc"
   }
 }
