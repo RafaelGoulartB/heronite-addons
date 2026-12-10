@@ -73,6 +73,40 @@
       "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/c4b4edced0f40fe68e23da742441e4efad73f21e/extensions/packages"
     },
     {
+      "id": "pc-check",
+      "name": "PC Check",
+      "version": "1.0.0",
+      "api": 1,
+      "author": "Heronite",
+      "description": "A game's system requirements from its Steam page, on the game's page: minimum, recommended and SteamOS + Linux.",
+      "os": [],
+      "hosts": [
+        "store.steampowered.com"
+      ],
+      "permissionsDigest": "f34ba319021d272f63c1b8f21c6da727eee46e3ac906625d4651aebda0edd796",
+      "riskSummary": {
+        "level": "medium",
+        "items": [
+          {
+            "level": "medium",
+            "title": "Connects to store.steampowered.com"
+          },
+          {
+            "level": "low",
+            "title": "Reads your library's games (titles, platforms, statuses)"
+          }
+        ]
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/pc-check",
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/69a4bc587aa578099425d0190246e475bfa7270b/extensions/packages/pc-check-1.0.0.heronite-ext",
+        "sha256": "945e0112acd19d332600223a3b5d74dc9f0ef28fd150b0cc76e41367d7e8f9a7",
+        "size": 36753
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/69a4bc587aa578099425d0190246e475bfa7270b/extensions/packages"
+    },
+    {
       "id": "players-now",
       "name": "Players Now",
       "version": "1.0.0",
