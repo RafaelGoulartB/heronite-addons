@@ -52,6 +52,65 @@
       "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/6399fc0569a2f8bf4b47e3cdb9d8bcd28ecba8bf/metadata/dlsite"
     },
     {
+      "id": "psn",
+      "name": "PlayStation Store",
+      "version": "1.0.0",
+      "api": 1,
+      "author": "Heronite",
+      "homepage": "https://store.playstation.com",
+      "kind": "details",
+      "adult": false,
+      "description": "Unofficial, not affiliated with Sony: reads the PlayStation Store's search and product pages, which may change or stop. PS4 and PS5 games found by name: description, PlayStation release date, publisher, genres, age rating, and the store's covers, background and logo.",
+      "fields": [
+        "description",
+        "releaseDate",
+        "publishers",
+        "genres",
+        "platforms",
+        "criticScore",
+        "ageRatings",
+        "cover",
+        "coverSquare",
+        "coverWide",
+        "hero",
+        "logo"
+      ],
+      "applies": {
+        "to": "all",
+        "asked": "fallback"
+      },
+      "hosts": [
+        "web.np.playstation.com",
+        "store.playstation.com"
+      ],
+      "images": [
+        "image.api.playstation.com"
+      ],
+      "settings": [
+        {
+          "label": "Store",
+          "required": false
+        },
+        {
+          "label": "Use the players' rating as the score",
+          "required": false
+        }
+      ],
+      "files": {
+        "source.toml": {
+          "url": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/bbae16933713fff5c0cfc019184f5a4e51f6bdc8/metadata/psn/source.toml",
+          "sha256": "6f9295a1502778b0894b5a6b6933bff9da46e9f6e550d446d09a5ece0bf7f810",
+          "size": 2486
+        },
+        "source.js": {
+          "url": "https://raw.githubusercontent.com/RafaelGoulartB/heronite-addons-official/bbae16933713fff5c0cfc019184f5a4e51f6bdc8/metadata/psn/source.js",
+          "sha256": "72e412997accbb5fa8ecd7d4da27dd258f073dc8aa047c94c8d5f28a6e08cfbb",
+          "size": 15434
+        }
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/bbae16933713fff5c0cfc019184f5a4e51f6bdc8/metadata/psn"
+    },
+    {
       "id": "vndb",
       "name": "VNDB",
       "version": "1.0.0",
