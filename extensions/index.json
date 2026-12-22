@@ -33,6 +33,53 @@
       "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/47cd138e9013bd781ebf4a5acca7b86159a3bbef/extensions/packages"
     },
     {
+      "id": "custom-importer",
+      "name": "Custom Importer",
+      "version": "1.2.0",
+      "api": 1,
+      "author": "TIGamingTV",
+      "description": "Import a downloaded game in three steps: pick its folder and program, pick a storage location. The game is moved there, the leftovers go to the trash, and it is added with its artwork.",
+      "os": [
+        "linux",
+        "windows"
+      ],
+      "hosts": [],
+      "permissionsDigest": "84b3067f288e712606efd3353b92708527732d491db21626eb03175f225f7625",
+      "riskSummary": {
+        "level": "high",
+        "items": [
+          {
+            "level": "high",
+            "title": "Reads a folder you choose and sends items in it to the trash"
+          },
+          {
+            "level": "high",
+            "title": "Reads, changes and moves things in a folder you choose"
+          },
+          {
+            "level": "high",
+            "title": "Reads a file you choose and sends items in it to the trash"
+          },
+          {
+            "level": "high",
+            "title": "Adds games to your library"
+          },
+          {
+            "level": "low",
+            "title": "Reads your library's games (titles, platforms, statuses)"
+          }
+        ]
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/TIGamingTV/HeroniteCustomImporter",
+      "package": {
+        "url": "https://github.com/TIGamingTV/HeroniteCustomImporter/releases/download/v1.2/custom-importer-1.2.0.heronite-ext",
+        "sha256": "9cd1649dd8dfc2699647c646a1e60172a39ddb45e21ab8cc5aca08263cc967c0",
+        "size": 40955
+      },
+      "repo": "https://github.com/TIGamingTV/HeroniteCustomImporter/releases/tag/v1.2"
+    },
+    {
       "id": "import-pa-achievements",
       "name": "Import PA Achievements",
       "version": "1.1.0",
