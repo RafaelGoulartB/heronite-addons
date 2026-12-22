@@ -1,0 +1,9 @@
+{
+  "id": "custom-importer",
+  "owner": "TIGamingTV",
+  "repository": "https://github.com/TIGamingTV/HeroniteCustomImporter",
+  "package": {
+    "url": "https://github.com/TIGamingTV/HeroniteCustomImporter/releases/download/v1.2/custom-importer-1.2.0.heronite-ext",
+    "sha256": "9cd1649dd8dfc2699647c646a1e60172a39ddb45e21ab8cc5aca08263cc967c0"
+  }
+}
