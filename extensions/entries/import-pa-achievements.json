@@ -1,0 +1,9 @@
+{
+  "id": "import-pa-achievements",
+  "owner": "Gameil7",
+  "repository": "https://github.com/Gameil7/heronite-addons-repo",
+  "package": {
+    "url": "https://raw.githubusercontent.com/Gameil7/heronite-addons-repo/b5e153cd9b42a8f8fece048d273ea14ab78af509/packages/import-pa-achievements-1.1.0.heronite-ext",
+    "sha256": "d7ef7752db8374ddcee0e846b2ca0b411fd339b12824fb3fff5e913a5f6f9069"
+  }
+}
