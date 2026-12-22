@@ -33,6 +33,54 @@
       "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/47cd138e9013bd781ebf4a5acca7b86159a3bbef/extensions/packages"
     },
     {
+      "id": "import-pa-achievements",
+      "name": "Import PA Achievements",
+      "version": "1.1.0",
+      "api": 1,
+      "author": "Gameil",
+      "description": "Imports achievements from a PlayniteAchievements CSV export (AchievementSummary.csv) into the Heronite games that came from Playnite.",
+      "os": [],
+      "hosts": [],
+      "permissionsDigest": "c5bebbcea4fb47e445b3e8caa8d4267c243887ea09ad0051203a489125a3acc7",
+      "riskSummary": {
+        "level": "medium",
+        "items": [
+          {
+            "level": "medium",
+            "title": "Adds achievements to games that have none of their own"
+          },
+          {
+            "level": "low",
+            "title": "Reads a folder you choose"
+          },
+          {
+            "level": "low",
+            "title": "Reads a file you choose"
+          },
+          {
+            "level": "low",
+            "title": "Saves files where you choose"
+          },
+          {
+            "level": "low",
+            "title": "Reads your library's games (titles, platforms, statuses)"
+          },
+          {
+            "level": "low",
+            "title": "Uses up to 64 MB of memory"
+          }
+        ]
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/Gameil7/heronite-addons-repo/tree/main/import-pa-achievements",
+      "package": {
+        "url": "https://raw.githubusercontent.com/Gameil7/heronite-addons-repo/b5e153cd9b42a8f8fece048d273ea14ab78af509/packages/import-pa-achievements-1.1.0.heronite-ext",
+        "sha256": "d7ef7752db8374ddcee0e846b2ca0b411fd339b12824fb3fff5e913a5f6f9069",
+        "size": 19332
+      },
+      "repo": "https://github.com/Gameil7/heronite-addons-repo/tree/b5e153cd9b42a8f8fece048d273ea14ab78af509/packages"
+    },
+    {
       "id": "library-exporter",
       "name": "Library Exporter",
       "version": "1.0.1",
