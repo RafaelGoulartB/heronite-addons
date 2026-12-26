@@ -3,9 +3,9 @@
   "owner": "RafaelGoulartB",
   "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
   "package": {
-    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/desktop/packages/bento-grid-1.0.1.heronite-theme",
-    "sha256": "110ced7abad881294246588a485c4a1eb0cd90a06165db8ceb13c8b7fc44bc12"
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/packages/bento-grid-1.1.0.heronite-theme",
+    "sha256": "ddde2b1ff0008db21169bd411d4c6656ac0df89f607c6ac5ac0cddf6b00992e1"
   },
-  "preview": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/desktop/bento-grid/preview.webp",
-  "previewLight": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/aef4482f26436b06caf9bfbf0f458c5386cb0ca0/themes/desktop/bento-grid/preview-light.webp"
+  "preview": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/bento-grid/preview.webp",
+  "previewLight": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/bento-grid/preview-light.webp"
 }

@@ -1,0 +1,11 @@
+{
+  "id": "folio",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/packages/folio-1.0.0.heronite-theme",
+    "sha256": "291a45d3cd181febc62f8c270507942b1442405bd581a8959a05abbedbe5693d"
+  },
+  "preview": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/folio/preview.webp",
+  "previewLight": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/folio/preview-light.webp"
+}
