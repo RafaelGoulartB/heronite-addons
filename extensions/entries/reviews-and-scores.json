@@ -1,0 +1,9 @@
+{
+  "id": "reviews-and-scores",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e71e0cd7252d53b2e4db6f43b43d90137b4566c7/extensions/packages/reviews-and-scores-1.0.1.heronite-ext",
+    "sha256": "a4dfcdd489539a750132ba31e864792ed2068b6ac0851bcdff70f47fcec34aee"
+  }
+}
