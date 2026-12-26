@@ -299,6 +299,83 @@
       "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/36d7635092973b8280120315910a8fb9f841ad39/extensions/packages"
     },
     {
+      "id": "reviews-and-scores",
+      "name": "Reviews & Scores",
+      "version": "1.0.1",
+      "api": 1,
+      "author": "Heronite",
+      "description": "Compare critic and player reviews, rate games out of ten and filter your collection by score.",
+      "os": [],
+      "hosts": [
+        "api.steampowered.com",
+        "store.steampowered.com",
+        "reviews.gog.com",
+        "api.gog.com",
+        "graphql.epicgames.com",
+        "launcher.store.epicgames.com",
+        "id.twitch.tv",
+        "api.igdb.com"
+      ],
+      "permissionsDigest": "bba0a6e7b14b0bc5c95b3b1d7832340770e8bd12e3a4602cb1698752f5ccd3b1",
+      "riskSummary": {
+        "level": "medium",
+        "items": [
+          {
+            "level": "medium",
+            "title": "Connects to api.steampowered.com"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to store.steampowered.com"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to reviews.gog.com"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to api.gog.com"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to graphql.epicgames.com"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to launcher.store.epicgames.com"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to id.twitch.tv"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to api.igdb.com"
+          },
+          {
+            "level": "medium",
+            "title": "Changes games' ratings"
+          },
+          {
+            "level": "low",
+            "title": "Reads your library's games (titles, platforms, statuses)"
+          },
+          {
+            "level": "low",
+            "title": "Hides parts of Heronite: a game's rating"
+          }
+        ]
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/reviews-and-scores",
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e71e0cd7252d53b2e4db6f43b43d90137b4566c7/extensions/packages/reviews-and-scores-1.0.1.heronite-ext",
+        "sha256": "a4dfcdd489539a750132ba31e864792ed2068b6ac0851bcdff70f47fcec34aee",
+        "size": 23148
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/e71e0cd7252d53b2e4db6f43b43d90137b4566c7/extensions/packages"
+    },
+    {
       "id": "steam-news",
       "name": "Steam News",
       "version": "1.0.2",
