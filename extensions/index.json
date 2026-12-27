@@ -80,6 +80,53 @@
       "repo": "https://github.com/TIGamingTV/HeroniteCustomImporter/releases/tag/v1.2"
     },
     {
+      "id": "google-play-library",
+      "name": "Mobile Game Library",
+      "version": "1.0.0",
+      "api": 1,
+      "author": "Heronite",
+      "description": "Import Google Play games for Android from your public Exophase profile, with covers, play time and last played dates when available. Read-only and unaffiliated with Google.",
+      "os": [],
+      "hosts": [
+        "www.exophase.com",
+        "api.exophase.com"
+      ],
+      "permissionsDigest": "cb463f84c323efd1ca7fbdda620767b00d74aaf96270400e1085ae6e85727c7b",
+      "riskSummary": {
+        "level": "high",
+        "items": [
+          {
+            "level": "high",
+            "title": "Adds the games of Google Play to your library"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to www.exophase.com"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to api.exophase.com"
+          },
+          {
+            "level": "low",
+            "title": "Reads a file you choose"
+          },
+          {
+            "level": "low",
+            "title": "Uses up to 64 MB of memory"
+          }
+        ]
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/google-play-library",
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/ace949ed30c8d187ce5c5520a87e45ba3794ab43/extensions/packages/google-play-library-1.0.0.heronite-ext",
+        "sha256": "252c623dbcdb22370f78150eb28d1efdbddca3e57ec94b332978b216a5019b96",
+        "size": 27954
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/ace949ed30c8d187ce5c5520a87e45ba3794ab43/extensions/packages"
+    },
+    {
       "id": "import-pa-achievements",
       "name": "Import PA Achievements",
       "version": "1.1.0",
@@ -166,6 +213,53 @@
         "size": 24885
       },
       "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/c4b4edced0f40fe68e23da742441e4efad73f21e/extensions/packages"
+    },
+    {
+      "id": "nintendo-library",
+      "name": "Hybrid Console Library",
+      "version": "1.0.0",
+      "api": 1,
+      "author": "Heronite",
+      "description": "Import Nintendo Switch and Switch 2 games from your public Exophase profile, with covers, play time and last played dates when available. Read-only and unaffiliated with Nintendo.",
+      "os": [],
+      "hosts": [
+        "www.exophase.com",
+        "api.exophase.com"
+      ],
+      "permissionsDigest": "cb463f84c323efd1ca7fbdda620767b00d74aaf96270400e1085ae6e85727c7b",
+      "riskSummary": {
+        "level": "high",
+        "items": [
+          {
+            "level": "high",
+            "title": "Adds the games of Nintendo to your library"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to www.exophase.com"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to api.exophase.com"
+          },
+          {
+            "level": "low",
+            "title": "Reads a file you choose"
+          },
+          {
+            "level": "low",
+            "title": "Uses up to 64 MB of memory"
+          }
+        ]
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/main/extensions/nintendo-library",
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/ace949ed30c8d187ce5c5520a87e45ba3794ab43/extensions/packages/nintendo-library-1.0.0.heronite-ext",
+        "sha256": "68b12d9259eba4f1589c1eedecc28700dd8e52b33923786a3966da19d48f1fc7",
+        "size": 33207
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/ace949ed30c8d187ce5c5520a87e45ba3794ab43/extensions/packages"
     },
     {
       "id": "pc-check",
