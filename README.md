@@ -55,6 +55,11 @@ python3 scripts/addons.py pin --repo PATH KIND ID   # point an entry at a clone'
 `--local OWNER/REPO=PATH` reads a repository from a clone instead of the
 network (`git show <commit>:<path>`); `GH_TOKEN` reads private repositories.
 
+Run `python3 -m unittest discover -s tests` to check the validators.
+Set `HERONITE_CLI` to the path of a local Heronite binary to also compare
+the supported layout controls, fields, actions and replacement points with
+that build. The comparison uses the two offline `capabilities` commands.
+
 **Trying the lists in Heronite.** `python3 scripts/addons.py mirror mirror`
 writes the lists with every file beside them under `mirror/` (ignored by
 git). A debug build of Heronite next to this repository reads them by
