@@ -243,12 +243,34 @@ def entries(kind):
             fail(f"{path.relative_to(ROOT)}: not JSON ({e})")
 
 
+def releases(kind, eid, entry):
+    """A single owner and repository for all releases. Never inherit the
+    current package, picture or minimum version into an older release."""
+    if not isinstance(entry, dict):
+        fail(f"{eid}: an entry must be an object")
+    current = entry.copy()
+    previous = current.pop("previous", [])
+    if not isinstance(previous, list):
+        fail(f"{eid}: previous must be a list of file pins")
+    check_entry(kind, eid, current)
+    yield current
+    identity = {key: current[key] for key in ("id", "owner", "repository")}
+    for pins in previous:
+        if not isinstance(pins, dict) or pins.keys() & identity.keys():
+            fail(f"{eid}: previous releases use the same id, owner and repository")
+        item = {**identity, **pins}
+        check_entry(kind, eid, item)
+        yield item
+
+
 def check_entry(kind, eid, e):
     """The entry's own shape: who owns it, and its files' pinned addresses
     in its repository."""
     where = f"{KINDS[kind]['dir']}/entries/{eid}.json"
-    allowed = {"id", "owner", "repository"} | ENTRY_FILES[kind]
-    if not isinstance(e, dict) or set(e) - allowed:
+    allowed = {"id", "owner", "repository", "minHeronite"} | ENTRY_FILES[kind]
+    if "minHeronite" in e and (version_key(e["minHeronite"]) is None or len(e["minHeronite"]) > 64):
+        fail(f"{where}: minHeronite must be a semantic version")
+    if set(e) - allowed:
         fail(f"{where}: unknown keys {sorted(set(e) - allowed)}; an entry has {sorted(allowed)}")
     if e.get("id") != eid or not ID.match(eid) or not 2 <= len(eid) <= 40:
         fail(f"{where}: its id must be the file's name, lowercase letters, digits and dashes")
@@ -390,7 +412,10 @@ def build_console(eid, e, tmp):
 
 def build_extension(eid, e, tmp):
     package = checked(e["package"]["url"], e["package"]["sha256"], LIMIT["extension"])
-    out, _ = kind_checks(EXTENSIONS.entry, package)
+    out, files = kind_checks(EXTENSIONS.entry, package)
+    manifest = kind_checks(EXTENSIONS.manifest_of, files)
+    if EXTENSIONS.needs_desktop_controls(manifest) and "minHeronite" not in e:
+        fail(f"{eid}: set minHeronite for desktop extension controls introduced after 2.5.0")
     file_name = PurePosixPath(urllib.parse.urlsplit(e["package"]["url"]).path).name
     if file_name != f"{eid}-{out['version']}{EXTENSIONS.SUFFIX}":
         fail(f"{eid}: name its package {eid}-{out['version']}{EXTENSIONS.SUFFIX}, not {file_name}")
@@ -404,28 +429,95 @@ def build_extension(eid, e, tmp):
 BUILDERS = {"metadata": build_metadata, "themes": build_theme, "console": build_console, "extensions": build_extension}
 
 
-def build(kind):
-    """The list of `kind`, and the files of its add-ons by where a list on
-    this computer keeps them."""
-    items, blobs = [], {}
-    with tempfile.TemporaryDirectory() as tmp:
-        for eid, e in entries(kind):
-            try:
-                check_entry(kind, eid, e)
-                out, files = BUILDERS[kind](eid, e, Path(tmp))
-            except Fail as err:
-                fail(f"{KINDS[kind]['dir']}/entries/{eid}.json: {err}")
-            if out["id"] != eid:
-                fail(f"{eid}: the add-on's own id is {out['id']!r}")
-            items.append(out)
-            blobs.update(files)
-    index = {"index": 1, "type": KINDS[kind]["type"], "name": "Heronite", KINDS[kind]["key"]: items}
+def mirror_path(kind, item, path):
+    """Keep a legacy mirror installable alongside the other releases."""
+    if path.startswith("packages/"):
+        return path  # Theme archive names already include the version.
+    eid, version = item["id"], item["version"]
     if kind == "extensions":
-        index = {"type": "extensions", "version": 1, "name": "Heronite", "revoked": revoked(), "extensions": items}
+        return f"packages/{eid}-{version}{EXTENSIONS.SUFFIX}"
+    return f"releases/{eid}/{version}/{PurePosixPath(path).name}"
+
+
+def build_releases(kind, eid, entry):
+    last_key = None
+    for pins in releases(kind, eid, entry):
+        with tempfile.TemporaryDirectory() as tmp:
+            item, files = BUILDERS[kind](eid, pins, Path(tmp))
+        if item["id"] != eid:
+            fail(f"the add-on's own id is {item['id']!r}")
+        key = version_key(item["version"])
+        if key is None or (last_key is not None and key >= last_key):
+            fail("releases must have distinct semantic versions, newest first")
+        last_key = key
+        if "minHeronite" in pins:
+            item["minHeronite"] = pins["minHeronite"]
+        yield item, files
+
+
+def is_revoked(item, withdrawals):
+    return any(r["id"] == item["id"] and (not r.get("versions") or item["version"] in r["versions"])
+               for r in withdrawals)
+
+
+def legacy_release(kind, versions, withdrawals):
+    """The newest release readable without a minimum-version check.
+    When a newer extension narrows its OS support, prefer the last release
+    that works across the old systems. Old clients only see one row."""
+    contract = "format" if kind == "console" else "api"
+    candidates = [item for item, _ in versions
+                  if item[contract] == 1 and "minHeronite" not in item and not is_revoked(item, withdrawals)]
+    if not candidates:
+        return None
+    if kind == "extensions":
+        systems = set().union(*(item.get("os") or EXTENSIONS.OS for item in candidates))
+        for item in candidates:
+            if systems.issubset(item.get("os") or EXTENSIONS.OS):
+                return item
+    return candidates[0]
+
+
+def build(kind):
+    """An index with one legacy row per id and optional complete release
+    rows. Heronite 2.5 and older only read the original array."""
+    primary, extra, blobs = [], [], {}
+    withdrawals = revoked() if kind == "extensions" else []
+    for eid, entry in entries(kind):
+        try:
+            versions = list(build_releases(kind, eid, entry))
+            baseline = legacy_release(kind, versions, withdrawals)
+            for item, files in versions:
+                if item is baseline:
+                    primary.append(item)
+                    blobs.update(files)
+                else:
+                    extra.append(item)
+                    blobs.update({mirror_path(kind, item, path): data for path, data in files.items()})
+        except Fail as err:
+            fail(f"{KINDS[kind]['dir']}/entries/{eid}.json: {err}")
+    index = {"index": 1, "type": KINDS[kind]["type"], "name": "Heronite", KINDS[kind]["key"]: primary}
+    if kind == "extensions":
+        index = {"type": "extensions", "version": 1, "name": "Heronite", "revoked": withdrawals, "extensions": primary}
+    if extra:
+        index["releases"] = extra
     if kind == "console":
-        # As the app reads it: one wrong entry would refuse the whole list.
         kind_checks(CONSOLE.check_index, index)
+        for item in extra:
+            kind_checks(CONSOLE.check_index, {**index, "themes": [item], "releases": []})
+    count, size = (2000, 4 * MB) if kind == "extensions" else (500, MB)
+    if len(primary) + len(extra) > count or len(text(index).encode()) > size:
+        fail(f"{kind}: the list exceeds {count} releases or {size} bytes")
     return index, blobs
+
+
+def by_id(kind, index):
+    """All releases, highest first, including ids invisible to old clients."""
+    grouped = {}
+    for item in index[KINDS[kind]["key"]] + index.get("releases", []):
+        grouped.setdefault(item["id"], []).append(item)
+    for items in grouped.values():
+        items.sort(key=lambda i: version_key(i["version"]), reverse=True)
+    return grouped
 
 
 def revoked():
@@ -450,12 +542,21 @@ def index_path(kind):
 
 
 def version_key(v):
-    m = VERSION.match(v or "")
+    """SemVer precedence, including numeric prerelease parts. Ignore build metadata."""
+    m = VERSION.fullmatch(v) if isinstance(v, str) and v.isascii() else None
     if not m:
         return None
     major, minor, patch, pre = m.groups()
-    # A pre-release comes before its release.
-    return (int(major), int(minor), int(patch), 0 if pre else 1, pre or "")
+    numbers = (major, minor, patch)
+    if any(len(n) > 20 or str(int(n)) != n or int(n) >= 2**64 for n in numbers):
+        return None
+    parts = pre.split(".") if pre else []
+    if any(not n or (n.isdigit() and n.startswith("0") and n != "0") for n in parts):
+        return None
+    if "+" in v and not all(v.split("+")[1].split(".")):
+        return None
+    order = tuple((0, len(n), n) if n.isdigit() else (1, 0, n) for n in parts)
+    return (int(major), int(minor), int(patch), not pre, order)
 
 
 # ---- git ------------------------------------------------------------------
@@ -487,7 +588,7 @@ def cmd_build(args):
     for kind in KINDS:
         index, _ = build(kind)
         index_path(kind).write_text(text(index), encoding="utf-8")
-        print(f"wrote {index_path(kind).relative_to(ROOT)} ({len(index[KINDS[kind]['key']])} add-ons)")
+        print(f"wrote {index_path(kind).relative_to(ROOT)} ({len(by_id(kind, index))} add-ons)")
 
 
 def cmd_check(args):
@@ -512,7 +613,7 @@ def cmd_mirror(args):
         for rel, data in blobs.items():
             (folder / rel).parent.mkdir(parents=True, exist_ok=True)
             (folder / rel).write_bytes(data)
-        print(f"{folder / 'index.json'}: {len(index[KINDS[kind]['key']])} add-ons, their files beside it")
+        print(f"{folder / 'index.json'}: {len(by_id(kind, index))} add-ons, their files beside it")
 
 
 def cmd_health(args):
@@ -520,17 +621,17 @@ def cmd_health(args):
     for kind in KINDS:
         for eid, e in entries(kind):
             try:
-                check_entry(kind, eid, e)
-                if kind == "metadata":
-                    for f in e["files"].values():
-                        checked(f["url"], f["sha256"], max(LIMIT["source.toml"], LIMIT["source.js"]))
-                elif kind == "extensions":
-                    checked(e["package"]["url"], e["package"]["sha256"], LIMIT["extension"])
-                else:
-                    checked(e["package"]["url"], e["package"]["sha256"], LIMIT["package"])
-                    for key in ("preview", "previewLight"):
-                        if key in e:
-                            fetch(e[key], LIMIT["preview"])
+                for pins in releases(kind, eid, e):
+                    if kind == "metadata":
+                        for f in pins["files"].values():
+                            checked(f["url"], f["sha256"], max(LIMIT["source.toml"], LIMIT["source.js"]))
+                    elif kind == "extensions":
+                        checked(pins["package"]["url"], pins["package"]["sha256"], LIMIT["extension"])
+                    else:
+                        checked(pins["package"]["url"], pins["package"]["sha256"], LIMIT["package"])
+                        for key in ("preview", "previewLight"):
+                            if key in pins:
+                                fetch(pins[key], LIMIT["preview"])
             except Fail as err:
                 broken.append(f"- `{KINDS[kind]['dir']}/entries/{eid}.json`: {err}")
     report = "\n".join(broken) if broken else "Every pinned file is there, as approved."
@@ -539,6 +640,35 @@ def cmd_health(args):
         Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(f"## Add-ons' files\n\n{report}\n", encoding="utf-8")
     if broken:
         sys.exit(1)
+
+
+def update_problems(eid, prior, now, withdrawals=()):
+    """Retain a compatible upgrade path without republishing different files
+    under an already reviewed version."""
+    problems = []
+    for old in prior:
+        version = version_key(old["version"])
+        previous = next((i for i in now if version_key(i["version"]) == version), None)
+        if previous:
+            immutable = ("version", "files", "package", "preview", "previewLight", "minHeronite")
+            if any(previous.get(k) != old.get(k) for k in immutable):
+                problems.append(f"{eid}: changing files or requirements for {old['version']} needs a higher version")
+            continue
+        # If the new version raises requirements, carry the old pins
+        # forward in previous. Deleting the entire entry remains possible.
+        if not is_revoked(old, withdrawals) and not any(covers(item, old) and not is_revoked(item, withdrawals) for item in now):
+            problems.append(f"{eid}: keep {old['version']} in previous or provide a newer compatible release")
+    return problems
+
+
+def covers(new, old):
+    if version_key(new["version"]) <= version_key(old["version"]):
+        return False
+    if new.get("api", new.get("format")) > old.get("api", old.get("format")):
+        return False
+    if "minHeronite" in new and ("minHeronite" not in old or version_key(new["minHeronite"]) > version_key(old["minHeronite"])):
+        return False
+    return set(old.get("os") or EXTENSIONS.OS).issubset(new.get("os") or EXTENSIONS.OS)
 
 
 def cmd_pr_check(args):
@@ -570,20 +700,19 @@ def cmd_pr_check(args):
         except Fail as err:
             problems.append(str(err))
             continue
-        built = {item["id"]: item for item in index[KINDS[kind]["key"]]}
+        built = by_id(kind, index)
         base_text = at(args.base, f"{KINDS[kind]['dir']}/index.json")
-        published = {i["id"]: i for i in json.loads(base_text)[KINDS[kind]["key"]]} if base_text else {}
+        published = by_id(kind, json.loads(base_text)) if base_text else {}
         for status, eid, old, new in changes:
             if status == "D":
                 notes.append(f"- **{eid}** ({kind}): removed from the list")
                 continue
-            item, before = built[eid], published.get(eid)
-            same_files = old is not None and json.dumps({k: v for k, v in old.items() if k not in ("owner", "repository")}, sort_keys=True) == json.dumps(
-                {k: v for k, v in new.items() if k not in ("owner", "repository")}, sort_keys=True
-            )
-            if before is not None and not same_files and not (version_key(item["version"]) or ()) > (version_key(before["version"]) or ()):
-                problems.append(f"{eid}: version {item['version']} must be greater than the published {before['version']}")
-            line = f"- **{eid}** ({kind}): " + (f"{before['version']} → {item['version']}" if before else f"new, {item['version']}")
+            now, prior = built[eid], published.get(eid, [])
+            problems.extend(update_problems(eid, prior, now, index.get("revoked", [])))
+            item = now[0]
+            line = f"- **{eid}** ({kind}): " + (f"{prior[0]['version']} → {item['version']}" if prior else f"new, {item['version']}")
+            if len(now) > 1:
+                line += ", also " + ", ".join(i["version"] for i in now[1:])
             line += f", by {new['owner']}, from {new['repository']}"
             if old is not None and kind in ("themes", "console", "extensions"):
                 a, b = pinned(old["package"]["url"]), pinned(new["package"]["url"])
@@ -626,6 +755,13 @@ def cmd_pin(args):
     kind, eid, clone = args.kind, args.id, Path(args.repo).resolve()
     path = ROOT / KINDS[kind]["dir"] / "entries" / f"{eid}.json"
     e = json.loads(path.read_text(encoding="utf-8"))
+    if args.keep_current:
+        keys = ENTRY_FILES[kind] | {"minHeronite"}
+        e.setdefault("previous", []).insert(0, {key: value for key, value in e.items() if key in keys})
+    if args.min_heronite is not None:
+        if version_key(args.min_heronite) is None:
+            fail("--min-heronite needs a semantic version")
+        e["minHeronite"] = args.min_heronite
     commit = git("rev-parse", "HEAD", cwd=clone).strip()
 
     def moved(url, new_path=None):
@@ -693,6 +829,8 @@ def main():
     p.set_defaults(run=cmd_pack)
     p = sub.add_parser("pin")
     p.add_argument("--repo", required=True)
+    p.add_argument("--keep-current", action="store_true", help="retain the current file pins in previous")
+    p.add_argument("--min-heronite", help="require this Heronite version for the new release")
     p.add_argument("kind", choices=sorted(KINDS))
     p.add_argument("id")
     p.set_defaults(run=cmd_pin)

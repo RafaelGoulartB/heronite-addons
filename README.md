@@ -13,6 +13,15 @@ refused by the app, so every update goes through a pull request here. The
 lists name each add-on's code as it was approved (`repo`: its folder at
 the pinned commit), and the app's gallery links to it.
 
+## Compatible releases
+
+One list URL works across app versions. The original `themes` or
+`extensions` array contains one legacy release per id when available.
+Heronite 2.5.0 only reads that array. The optional `releases` array
+contains complete additional releases, including new ids. Newer readers
+select the highest compatible version per id. See
+[how to retain an older release](CONTRIBUTING.md#keeping-an-older-release-available).
+
 ## Kinds
 
 | Kind | Folder | The app reads | State |

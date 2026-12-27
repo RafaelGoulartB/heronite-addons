@@ -461,6 +461,17 @@ def permissions_digest(m):
 # ---- the entry ------------------------------------------------------------
 
 
+def needs_desktop_controls(manifest):
+    """Features a 2.5 client cannot load even though the extension API is still 1."""
+    contributes = manifest.get("contributes", {})
+    return (
+        "desktop" in manifest.get("permissions", {}).get("ui", {})
+        or any("replaces" in c for c in contributes.get("commands", []))
+        or any("replaces" in w or {"toolbar", "footer"}.intersection(w.get("targets", []))
+               for w in contributes.get("widgets", []))
+    )
+
+
 def entry(package):
     """The list's entry for `package` (its `package` address is the
     caller's), as heronite_ext::devtools::index_entry writes it."""
