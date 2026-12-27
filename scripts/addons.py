@@ -643,6 +643,15 @@ def cmd_health(args):
         sys.exit(1)
 
 
+def release_contents(item):
+    """The verified bytes may move to another pinned address."""
+    files = dict(item.get("files", {}))
+    for name in ("package", "preview", "previewLight"):
+        if name in item:
+            files[name] = item[name]
+    return {name: (ref["sha256"], ref["size"]) for name, ref in files.items()}
+
+
 def update_problems(eid, prior, now, withdrawals=()):
     """Retain a compatible upgrade path without republishing different files
     under an already reviewed version."""
@@ -651,8 +660,8 @@ def update_problems(eid, prior, now, withdrawals=()):
         version = version_key(old["version"])
         previous = next((i for i in now if version_key(i["version"]) == version), None)
         if previous:
-            immutable = ("version", "files", "package", "preview", "previewLight", "minHeronite")
-            if any(previous.get(k) != old.get(k) for k in immutable):
+            if (previous["version"] != old["version"] or previous.get("minHeronite") != old.get("minHeronite")
+                    or release_contents(previous) != release_contents(old)):
                 problems.append(f"{eid}: changing files or requirements for {old['version']} needs a higher version")
             continue
         # If the new version raises requirements, carry the old pins
@@ -702,6 +711,7 @@ def cmd_pr_check(args):
             problems.append(str(err))
             continue
         built = by_id(kind, index)
+        legacy = {item["id"]: item["version"] for item in index[KINDS[kind]["key"]]}
         base_text = at(args.base, f"{KINDS[kind]['dir']}/index.json")
         published = by_id(kind, json.loads(base_text)) if base_text else {}
         for status, eid, old, new in changes:
@@ -714,7 +724,8 @@ def cmd_pr_check(args):
             line = f"- **{eid}** ({kind}): " + (f"{prior[0]['version']} → {item['version']}" if prior else f"new, {item['version']}")
             if len(now) > 1:
                 line += ", also " + ", ".join(i["version"] for i in now[1:])
-            line += f", by {new['owner']}, from {new['repository']}"
+            line += f". Heronite 2.5.0: **{legacy.get(eid, 'not listed')}**"
+            line += f". By {new['owner']}, from {new['repository']}"
             if old is not None and kind in ("themes", "console", "extensions"):
                 a, b = pinned(old["package"]["url"]), pinned(new["package"]["url"])
                 if a[0] == b[0] == "github.com" and a[1] == b[1] and a[2] != b[2] and not a[2].startswith("tag:") and not b[2].startswith("tag:"):

@@ -124,10 +124,13 @@ older version available to Heronite 2.5.0.
   any earlier minimum alongside that release's own pins. A release with an
   explicit minimum goes only to readers that understand release selection.
   The catalog requires a minimum for new desktop widget regions, workflow
-  or panel replacements and the desktop permission.
+  or panel replacements and the desktop permission. Set it for scripts
+  that require newer features such as HUI `layout` or `disclosure` nodes
+  too. The catalog cannot tell which nodes a script creates at runtime.
 - No history is needed when a higher version works for everyone the old
   version supported. Never change the files of an already published version.
-  Keep old assets online while a release remains listed.
+  Keep old assets online while a release remains listed. When moving a
+  repository, update every pin and preserve the exact bytes of each file.
 
 For local clones, `python3 scripts/addons.py pin --repo PATH --keep-current
 --min-heronite 2.6.0 extensions shelves` saves the current pins and updates
@@ -145,7 +148,8 @@ The `check` workflow then:
 - makes sure every address is pinned and in the repository you name;
 - for a change to an existing entry: that you are its `owner`, and that
   each changed package has a higher version and older clients still have a compatible release;
-- writes a summary with a link to what changed between the two commits.
+- shows which release Heronite 2.5.0 will see, if any, and links to what
+  changed between the two commits.
 
 A maintainer then reviews what a machine cannot: the licence (yours and
 your fonts'), the right to use the pictures, a name without others'

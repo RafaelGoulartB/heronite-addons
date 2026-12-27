@@ -131,7 +131,27 @@ author = "Owner"
             self.assertTrue(addons.update_problems("demo", [old], [new]))
             self.assertFalse(addons.update_problems("demo", [old], [new, old]))
             self.assertTrue(addons.update_problems("demo", [new, old], [old]))
-            self.assertTrue(addons.update_problems("demo", [old], [new, dict(old, package="changed")]))
+            different = dict(old, package={"sha256": "a" * 64, "size": 100})
+            self.assertTrue(addons.update_problems("demo", [old], [new, different]))
+
+    def test_retained_files_can_move_but_must_keep_the_same_contents(self):
+        self.entry.update(self.source("1.3.0"))
+        old, _ = addons.build("metadata")
+        old = old["extensions"]
+        previous = self.entry["files"]
+        self.entry.update(self.source("2.0.1"), minHeronite="2.6.0", previous=[{"files": previous}])
+        self.entry["repository"] = "https://github.com/owner/new-home"
+        for pins in (self.entry["files"], previous):
+            for pin in pins.values():
+                moved = pin["url"].replace("/owner/repo/", "/owner/new-home/")
+                self.files[moved] = self.files[pin["url"]]
+                pin["url"] = moved
+        index, _ = addons.build("metadata")
+        now = addons.by_id("metadata", index)["demo"]
+        self.assertFalse(addons.update_problems("demo", old, now))
+        self.assertNotEqual(old[0]["files"]["source.js"]["url"], now[1]["files"]["source.js"]["url"])
+        now[1]["files"]["source.js"]["sha256"] = "b" * 64
+        self.assertTrue(addons.update_problems("demo", old, now))
 
     def test_do_not_lose_a_supported_system_or_offer_a_revoked_package(self):
         all_os = {"id": "demo", "version": "1.0.0", "api": 1, "os": []}
