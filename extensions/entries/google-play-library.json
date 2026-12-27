@@ -1,0 +1,9 @@
+{
+  "id": "google-play-library",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/ace949ed30c8d187ce5c5520a87e45ba3794ab43/extensions/packages/google-play-library-1.0.0.heronite-ext",
+    "sha256": "252c623dbcdb22370f78150eb28d1efdbddca3e57ec94b332978b216a5019b96"
+  }
+}
