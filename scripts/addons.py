@@ -92,7 +92,7 @@ VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z
 LIMIT = {"source.toml": 64 * KB, "source.js": 512 * KB, "package": 16 * MB, "preview": 512 * KB, "extension": 48 * MB}
 # What a theme's package may hold (as the app reads it), and how much.
 PACKAGE_FILE = re.compile(
-    r"^(theme\.toml|README\.md|LICENSE(\.md|\.txt)?|preview(-light)?\.webp|layouts/(shell|focus|card|drawer)\.xml"
+    rf"^(theme\.toml|README\.md|LICENSE(\.md|\.txt)?|preview(-light)?\.webp|layouts/({'|'.join(THEMES.LAYOUTS)})\.xml"
     r"|icons/[A-Za-z0-9_.-]+\.svg|images/[A-Za-z0-9_.-]+\.(webp|png|jpg|jpeg)|fonts/[A-Za-z0-9_.-]+\.(ttf|otf))$"
 )
 PACKAGE_FILES = 128

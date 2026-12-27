@@ -212,13 +212,15 @@ def short_duration_text(text):
 UI_PARTS = {
     "action.play": "Play", "action.install": "Install", "action.uninstall": "Uninstall",
     "nav.downloads": "the Downloads page", "nav.stats": "the Statistics page", "nav.wine": "the Wine Manager page",
-    "nav.emulators": "the Emulators page", "nav.stores": "the store pages",
+    "nav.emulators": "the Emulators page", "nav.recomps": "the Recomps page", "nav.stores": "the store pages",
+    "nav.software": "the Software page",
     "view.filter_button": "the filter button", "view.quick_toolbar": "the quick toolbar",
     "view.filter_chips": "the filter chips", "view.mode_switch": "the view switch", "status.pills": "the status pills",
     "game.status_picker": "a game's status picker", "game.action_buttons": "a game's favourite and settings buttons",
     "game.rating": "a game's rating", "game.quick_facts": "a game's quick facts", "game.left_off": "where you left off",
     "game.copies": "a game's copies", "game.overview": "a game's overview", "game.screenshots": "a game's screenshots",
-    "game.media": "a game's store media", "game.details": "a game's details", "game.hltb": "How Long To Beat",
+    "game.media": "a game's store media", "game.details": "a game's details",
+    "game.dlc": "a game's DLC", "game.hltb": "How Long To Beat",
     "game.achievements": "a game's achievements", "game.timeline": "a game's timeline", "game.related": "related games",
     "game.links": "a game's links", "card.title": "titles under covers", "card.caption": "captions under covers",
     "card.store_badges": "store badges on covers", "card.category_badges": "category badges on covers",
@@ -227,10 +229,58 @@ UI_PARTS = {
 }
 ROUTES = {
     "collection": "Collection", "downloads": "Downloads", "stats": "Statistics", "wine": "Wine Manager",
-    "emulators": "Emulators", "epic": "Epic Games", "gog": "GOG", "amazon": "Amazon Games", "itch": "itch.io",
+    "emulators": "Emulators", "recomps": "Recomps", "software": "Software",
+    "epic": "Epic Games", "gog": "GOG", "amazon": "Amazon Games", "itch": "itch.io",
     "steam": "Steam", "xbox": "Xbox", "battlenet": "Battle.net", "ea": "EA app", "ubisoft": "Ubisoft Connect",
     "rockstar": "Rockstar Games", "settings": "Settings",
 }
+
+
+# Replacing a library workflow or a game's information panel is an
+# explicit permission, even though the declaration lives in contributes.
+WORKFLOWS = {
+    "library.add": "Add game",
+    "library.scanFolder": "Add from folder",
+    "library.categories": "Categories",
+    "library.statuses": "Status",
+    "library.fields": "Library fields",
+}
+PANELS = {"game.overview", "game.details", "game.related", "game.hltb"}
+PANEL_TARGETS = {"focus": "Focus", "drawer": "the game drawer"}
+
+
+def replacements(contributes, hidden):
+    """The permission lines in manifest order, one per workflow or panel and view."""
+    actions, placements = set(), set()
+    for kind in ("commands", "widgets"):
+        rows = contributes.get(kind, [])
+        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+            fail(f"contributes.{kind} must be a list of tables")
+    for command in contributes.get("commands", []):
+        if "replaces" not in command:
+            continue
+        action = command["replaces"]
+        if not isinstance(action, str) or action not in WORKFLOWS or action in actions:
+            fail(f"contributes.commands.replaces: unknown or repeated workflow {action!r}")
+        actions.add(action)
+        yield LOW, f"Replaces the {WORKFLOWS[action]} action"
+    for widget in contributes.get("widgets", []):
+        if "replaces" not in widget:
+            continue
+        panel = widget["replaces"]
+        if not isinstance(panel, str) or panel not in PANELS or panel in hidden:
+            fail(f"contributes.widgets.replaces: unknown or hidden panel {panel!r}")
+        surface = widget.get("surface")
+        if not isinstance(surface, str) or not re.fullmatch(r"[A-Za-z0-9._:-]{1,128}", surface) or "default_anchor" in widget:
+            fail("contributes.widgets.replaces needs a live surface without default_anchor")
+        targets = widget.get("targets")
+        if not isinstance(targets, list) or not targets:
+            fail("contributes.widgets.replaces needs focus or drawer targets")
+        for target in targets:
+            if not isinstance(target, str) or target not in PANEL_TARGETS or (panel, target) in placements:
+                fail(f"contributes.widgets.replaces: unknown or repeated placement {panel!r} in {target!r}")
+            placements.add((panel, target))
+            yield LOW, f"Replaces {UI_PARTS[panel]} in {PANEL_TARGETS[target]}"
 
 
 def memory_bytes(value):
@@ -370,6 +420,7 @@ def summary(m):
     replaced = sorted({pg.get("replaces") for pg in contributes.get("nav_pages", []) if pg.get("replaces") in ROUTES}, key=list(ROUTES).index)
     if replaced:
         out.append((LOW, f"Replaces pages of Heronite: {', '.join(ROUTES[r] for r in replaced)}"))
+    out.extend(replacements(contributes, hidden))
     memory = memory_bytes(m.get("memory"))
     if memory > DEFAULT_MEMORY:
         out.append((LOW, f"Uses up to {memory // MB} MB of memory"))

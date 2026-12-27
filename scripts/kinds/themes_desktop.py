@@ -16,15 +16,30 @@ in Heronite's repository. No third-party packages.
 
 import argparse
 import hashlib
+import importlib.util
 import io
 import json
+import math
 import re
 import struct
 import sys
 import tomllib
+import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
+
+
+# addons.py loads validators by path. Keep the standalone command working too.
+def sibling(name):
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(f"{name}.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_components = sibling("theme_components")
+_extensions = sibling("extensions")
 
 INDEX = 1
 TYPE = "themes"
@@ -42,6 +57,11 @@ MAX_FONT = 2 * MB
 MAX_FONT_FILES = 4
 MAX_LAYOUT_NODES = 256
 MAX_LAYOUT_DEPTH = 24
+MAX_LOCALES = 16
+MAX_TRANSLATIONS = 400
+MAX_TEXT_VALUE = 120
+MAX_BUTTON_LABEL = 80
+MAX_TAB_LABEL = 40
 MAX_PREVIEW = 512 * KB
 MAX_IMAGE = 4 * MB
 MAX_IMAGE_SIDE = (3840, 2160)
@@ -57,7 +77,7 @@ HEX68 = re.compile(r"^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$")
 TOP_KEYS = {
     "id", "name", "version", "api", "kind", "author", "license", "homepage", "description", "tags",
     "base", "schemes", "palette", "glass", "geometry", "tokens", "fonts", "background", "icons", "look",
-    "start", "grid", "interface", "variants", "options",
+    "start", "grid", "interface", "extensions", "translations", "variants", "options",
 }
 SCHEMES = ("dark", "light")
 PALETTE_REQUIRED = ("page", "panel", "lift", "text", "muted", "accent")
@@ -98,16 +118,15 @@ GRID = {
     "drawer": {"reflow", "overlay", "bar"},
 }
 # Heronite adds the Collection tab itself (heronite_package::ui_parts::check_tab).
-TAB_ROUTES = {
-    "downloads", "stats", "wine", "emulators", "recomps", "software", "epic", "gog", "amazon", "itch",
-    "steam", "xbox", "battlenet", "ea", "ubisoft", "rockstar", "settings",
-}
+TAB_ROUTES = set(_extensions.ROUTES) - {"collection"}
 
 # ---- layouts --------------------------------------------------------------
 
-LAYOUTS = ("shell", "focus", "card", "drawer")
+# Older readers reject unfamiliar target names in the layouts array.
+LEGACY_LAYOUTS = ("shell", "focus", "card", "drawer")
+LAYOUTS = LEGACY_LAYOUTS + ("page",)
 CONTAINERS = {"row", "col", "stack", "scroll", "split", "tabs", "tab", "glass", "panel", "when"}
-LEAVES = {"spacer", "divider", "widget", "image", "text"}
+LEAVES = {"spacer", "divider", "widget", "image", "text", "button", "meter"}
 STYLE = {
     "flex", "gap", "padding", "px", "py", "pt", "pb", "pl", "pr", "width", "height", "min-w", "max-w",
     "min-h", "max-h", "align", "justify", "wrap", "top", "right", "bottom", "left", "inset", "bg", "border",
@@ -119,7 +138,9 @@ OWN_ATTRS = {
     "tab": {"id", "label"},
     "widget": {"id", "size"},
     "image": {"source", "fit"},
-    "text": {"value", "size", "weight", "color"},
+    "text": {"value", "template", "font", "lines", "size", "weight", "color"},
+    "button": {"action", "label", "icon", "size", "color", "hover"},
+    "meter": {"field", "max", "color"},
     "when": {"expr"},
 }
 TAB_LABELS = {"@overview", "@screenshots", "@achievements", "@timeline", "@related", "@details", "@media", "@links", "@hltb", "@dlc"}
@@ -134,7 +155,7 @@ WIDGETS = {
         "game.action_buttons", "game.status_picker", "game.rating", "game.quick_facts", "game.left_column",
         "game.left_off", "game.copies", "game.screenshots", "game.overview", "game.details", "game.hltb",
         "game.achievements", "game.timeline", "game.related", "game.media", "game.links", "game.dlc",
-        "ext.region.focus_panels",
+        "ext.region.focus_panels", "ext.region.focus_tabs",
     },
     "card": {
         "card.cover", "card.title", "card.caption", "card.play_overlay", "card.store_badges",
@@ -145,23 +166,63 @@ WIDGETS = {
         "drawer.head", "game.play_button", "game.action_buttons", "game.status_picker", "game.left_off",
         "game.copies", "game.quick_facts", "game.rating", "game.details", "game.hltb",
         "game.open_page_button", "game.overview", "game.screenshots", "game.achievements",
-        "game.timeline", "game.related", "game.dlc", "ext.region.drawer_panels",
+        "game.timeline", "game.related", "game.dlc", "ext.region.drawer_panels", "ext.region.drawer_tabs",
     },
+    "page": {"page.content"},
 }
 API2_WIDGETS = {
+    "shell": {"ext.region.toolbar", "ext.region.footer"},
     "focus": {"game.play_stats", "game.install_health"},
     "drawer": {"game.play_stats", "game.install_health", "game.media", "game.links"},
 }
-NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
-SEMANTIC = r"\$(page|panel|lift|accent|ink|text|muted|bright|border|play)(/(100|0?[0-9]{1,2}))?"
-PAINT = re.compile(rf"^({SEMANTIC}|transparent|#[0-9a-fA-F]{{6}}([0-9a-fA-F]{{2}})?)$")
-GRADIENT = re.compile(r"^gradient\(\s*-?\d+(\.\d+)?deg\s*((,\s*[^,()]+\s*){2,4})\)$")
-RADIUS = re.compile(r"^(\d+(\.\d+)?|\$(card|item|tile|drawer|full)|full)$")
+NUMBER = re.compile(r"-?[0-9]+(?:\.[0-9]+)?")
+EXT_ID = r"[a-z0-9][a-z0-9_-]{0,63}"
+EXT_WIDGET = re.compile(rf"ext:{EXT_ID}\.{EXT_ID}")
+EXT_PATH = re.compile(rf"ext\.{EXT_ID}(?:\.{EXT_ID})+")
+STATE = re.compile(rf"state\.{EXT_ID}")
+SEMANTIC = rf"\$(page|panel|lift|accent|ink|text|muted|bright|border|play|{EXT_PATH.pattern})(/(100|0?[0-9]{{1,2}}))?"
+PAINT = re.compile(rf"{SEMANTIC}|transparent|#[0-9a-fA-F]{{6}}([0-9a-fA-F]{{2}})?")
 IMAGE_SOURCE = re.compile(r"^(game\.(hero|cover|logo)|theme:images/[A-Za-z0-9_.-]+)$")
-EXPR_TOKEN = re.compile(r"\s*(&&|\|\||==|!=|>=|<=|>|<|!|\(|\)|'[^']*'|\d+(\.\d+)?|[A-Za-z_][A-Za-z0-9_.]*)")
+EXPR_TOKEN = re.compile(r"\s*(&&|\|\||==|!=|>=|<=|>|<|!|\(|\)|'[^']*'|[0-9][0-9.]*|[A-Za-z_][A-Za-z0-9_.-]*)", re.ASCII)
 EXPR_FLAGS = {"game.selected", "game.installed", "game.has_logo", "game.has_hero", "game.playing", "game.favourite"}
 EXPR_VALUES = {"variant", "scheme", "view.mode", "window.width"}
 API2_VARIABLES = {"window.height", "panel.width", "game.has_cover"}
+
+
+# Fields in heronite_themes::layout::controls, scoped to the renderer.
+VIEW_FIELDS = {
+    "page.route", "page.title", "view.list", "view.sort", "view.group", "view.descending", "view.install",
+    "view.favourites", "view.updates", "view.offline", "view.filtered", "view.searching", "view.drawer",
+    "view.expanded", "library.count", "library.visible", "library.selected",
+}
+GAME_FIELDS = {
+    "game.title", "game.meta", "game.year", "game.score", "game.store", "game.status", "game.statusLabel",
+    "game.playtime", "game.lastPlayed", "game.installSize", "game.system", "game.emulator", "game.hasOverview",
+}
+CARD_FIELDS = {"game.title", "game.caption", "game.copies"}
+METER_FIELDS = {"game.score", "game.year", "game.copies", "library.count", "library.visible", "library.selected"}
+FORMATS = {"number", "hours", "percent", "date", "relative"}
+
+# heronite_package::desktop_action::DesktopAction. Extension commands and
+# theme-local state toggles have their own syntax and label rules.
+ACTIONS = {
+    "app": {"palette", "shortcuts"},
+    "addons": {"themes", "extensions"},
+    "library": {"add", "scanFolder", "categories", "statuses", "fields", "search", "clearSearch"},
+    "view": {"grid", "focus", "rows", "covers", "toggleDetails"},
+    "sort": {"reverse", "title", "lastPlayed", "playtime", "dateAdded", "timesPlayed", "installSize",
+             "releaseDate", "rating", "criticScore", "recentActivity"},
+    "group": {"none", "status", "category", "store", "platform", "emulator", "genre", "developer", "series",
+              "gameMode", "year", "playtime", "installSize", "installed", "activity", "rating"},
+    "filter": {"all", "installed", "uninstalled", "favourites", "updates", "offline", "reset"},
+    "game": {"actions", "settings", "metadata", "covers"},
+    "nav": set(_extensions.ROUTES),
+    "settings": {
+        "general", "appearance", "quick-launcher", "console-mode", "controls", "extensions", "library",
+        "metadata", "achievements", "launchers", "integrations", "defaults", "downloads", "mods", "overlay",
+        "screenshots", "replay", "mangohud", "storage", "backups", "saves", "cloud", "advanced", "hooks", "logs", "about",
+    },
+}
 
 
 def fail(msg):
@@ -365,40 +426,190 @@ def check_fonts(folder, fonts):
 # ---- layouts --------------------------------------------------------------
 
 
-def check_expr(where, expr, options, api):
+def check_line(where, text, limit):
+    if not 1 <= len(text) <= limit or any(unicodedata.category(c) in ("Cc", "Cf", "Zl", "Zp") for c in text):
+        fail(f"{where}: needs 1 to {limit} characters without control or formatting characters")
+
+
+def number(where, value):
+    # Layout values are plain, finite f32 decimals, including comparisons in <when>.
+    if not NUMBER.fullmatch(value.strip()):
+        fail(f"{where}: {value!r} must be a decimal number")
+    try:
+        result = struct.unpack("f", struct.pack("f", float(value)))[0]
+        if math.isfinite(result):
+            return result
+    except OverflowError:
+        pass
+    fail(f"{where}: {value!r} must be finite")
+
+
+def check_size(where, attr, value, low, high):
+    if not low <= number(f"{where}: {attr}", value) <= high:
+        fail(f"{where}: {attr}={value!r} must be from {low} to {high}")
+
+
+def check_color_attr(where, attr, value):
+    if not PAINT.fullmatch(value.strip()):
+        fail(f"{where}: {attr}={value!r} is not a colour (a solid paint is required)")
+
+
+def check_field(where, name, kind):
+    if EXT_PATH.fullmatch(name):
+        return
+    if kind == "card":
+        if name in CARD_FIELDS:
+            return
+    elif name in VIEW_FIELDS or STATE.fullmatch(name) or (kind != "page" and name in GAME_FIELDS):
+        return
+    fail(f"{where}: unknown {kind} field {name!r}")
+
+
+def check_text(where, el, kind, api):
+    if ("value" in el.attrib) == ("template" in el.attrib):
+        fail(f"{where}: use exactly one of value or template")
+    font = el.get("font", "ui")
+    if api < 2 and el.attrib.keys() & {"template", "lines", "font"}:
+        fail(f"{where}: a template, a line limit or a font requires api = 2")
+    if font not in ("ui", "display", "mono"):
+        fail(f"{where}: font={font!r} must be ui, display or mono")
+    if "lines" in el.attrib and not re.fullmatch(r"\+?0*([1-9]|1[0-2])", el.get("lines")):
+        fail(f"{where}: lines must be 1 to 12")
+    if el.get("weight", "normal").strip() not in ("bold", "normal"):
+        fail(f"{where}: weight={el.get('weight')!r}")
+    if "size" in el.attrib:
+        check_size(where, "size", el.get("size"), 6, 96)
+    check_line(where, el.get("value", el.get("template")), MAX_TEXT_VALUE)
+    if "template" in el.attrib:
+        rest = el.get("template")
+        while "{" in rest:
+            prefix, _, rest = rest.partition("{")
+            token, closing, rest = rest.partition("}")
+            if "}" in prefix or not closing:
+                fail(f"{where}: unmatched brace in template")
+            name, pipe, fmt = token.partition("|")
+            if pipe and fmt not in FORMATS:
+                fail(f"{where}: unknown format {fmt!r}")
+            check_field(where, name, kind)
+        if "}" in rest:
+            fail(f"{where}: unexpected closing brace in template")
+
+
+def check_button(where, el, kind):
+    if kind == "card":
+        fail(f"{where}: a card is already a button")
+    action = el.get("action", "")
+    group, _, name = action.partition(".")
+    if EXT_WIDGET.fullmatch(action):
+        if "icon" in el.attrib or "label" in el.attrib:
+            fail(f"{where}: a command uses the extension's own label and icon")
+    elif group == "toggle" and re.fullmatch(EXT_ID, name):
+        if not el.get("label", "").strip():
+            fail(f"{where}: toggle buttons need a label")
+    elif name not in ACTIONS.get(group, ()):
+        fail(f"{where}: unknown desktop action {action!r}")
+    elif group == "game" and kind == "page":
+        fail(f"{where}: a page has no game in focus")
+    if "label" in el.attrib:
+        check_line(f"{where}: label", el.get("label"), MAX_BUTTON_LABEL)
+    if "icon" in el.attrib and not re.fullmatch(EXT_ID, el.get("icon")):
+        fail(f"{where}: invalid icon name")
+    if "size" in el.attrib:
+        check_size(where, "size", el.get("size"), 10, 36)
+
+
+def check_meter(where, el, kind):
+    field = el.get("field", "")
+    if field not in METER_FIELDS and not EXT_PATH.fullmatch(field):
+        fail(f"{where}: {field!r} is not a numeric field")
+    check_field(where, field, kind)
+    if "max" in el.attrib:
+        check_size(where, "max", el.get("max"), 0.001, 1_000_000_000)
+
+
+def check_expr(where, expr, options, api, kind):
     if not expr.strip() or len(expr.encode()) > 512:
         fail(f"{where}: an expression must be 1 to 512 bytes")
     pos, tokens = 0, []
+    expr = expr.rstrip(" \t\r\n")
     while pos < len(expr):
         m = EXPR_TOKEN.match(expr, pos)
-        if not m or m.end() == pos:
-            if expr[pos:].strip() == "":
-                break
+        if not m:
             fail(f"{where}: can't read the expression {expr!r} at {expr[pos:]!r}")
         tokens.append(m.group(1))
         pos = m.end()
-    for tok in tokens:
-        if tok[0].isalpha() or tok[0] == "_":
-            if tok.startswith("option."):
-                if tok[len("option.") :] not in options:
-                    fail(f"{where}: {tok} names no option of the theme")
-            elif tok in API2_VARIABLES:
-                if api < 2:
-                    fail(f"{where}: {tok} requires api = 2")
-            elif tok not in EXPR_FLAGS and tok not in EXPR_VALUES and tok not in ("true", "false", "null"):
-                fail(f"{where}: unknown variable {tok!r} in {expr!r}")
+
+    # Check the grammar without evaluating the expression. Both && and ||
+    # join complete terms, so we need no precedence tree for validation.
+    pos = 0
+
+    def consume(*choices):
+        nonlocal pos
+        if pos < len(tokens) and tokens[pos] in choices:
+            pos += 1
+            return True
+        return False
+
+    def primary(depth):
+        nonlocal pos
+        if depth > 16:
+            fail(f"{where}: expression nests deeper than 16")
+        if consume("("):
+            chain(depth + 1)
+            if not consume(")"):
+                fail(f"{where}: unclosed parenthesis in expression")
+            return
+        if pos >= len(tokens):
+            fail(f"{where}: expression ends too soon")
+        tok = tokens[pos]
+        pos += 1
+        if tok[0].isdigit():
+            number(where, tok)
+        elif tok.startswith("'") or tok in ("true", "false", "null") or tok in EXPR_FLAGS or tok in EXPR_VALUES:
+            return
+        elif tok.startswith("option."):
+            if tok[len("option.") :] not in options:
+                fail(f"{where}: {tok} names no option of the theme")
+        elif tok in API2_VARIABLES or tok in VIEW_FIELDS or tok in GAME_FIELDS or STATE.fullmatch(tok):
+            if api < 2:
+                fail(f"{where}: {tok} requires api = 2")
+            if tok not in API2_VARIABLES:
+                if kind == "card":
+                    fail(f"{where}: card conditions use flags or extension data")
+                check_field(where, tok, kind)
+        elif not EXT_PATH.fullmatch(tok):
+            fail(f"{where}: unknown variable {tok!r} in {expr!r}")
+
+    def chain(depth):
+        while True:
+            nesting = depth
+            while consume("!"):
+                nesting += 1
+            primary(nesting)
+            if consume("==", "!=", "<", ">", "<=", ">="):
+                primary(nesting)
+            if not consume("&&", "||"):
+                break
+
+    chain(0)
+    if pos != len(tokens):
+        fail(f"{where}: unexpected {tokens[pos]!r} in expression")
 
 
-def check_style(where, attr, value):
-    if attr in ("bg",):
-        if not (PAINT.match(value) or (GRADIENT.match(value) and all(PAINT.match(s.strip()) for s in value[value.index(",") + 1 : -1].split(",")))):
-            fail(f"{where}: bg={value!r} is not a colour or gradient")
-    elif attr == "border-color":
-        if not PAINT.match(value):
-            fail(f"{where}: border-color={value!r} is not a colour")
+def check_style(where, attr, value, api):
+    value = value.strip()
+    if attr == "bg" and value.startswith("gradient(") and value.endswith(")"):
+        angle, *stops = (s.strip() for s in value[9:-1].split(","))
+        if not angle.endswith("deg") or not 2 <= len(stops) <= 4:
+            fail(f"{where}: bg={value!r} needs an angle and 2 to 4 gradient stops")
+        check_size(where, "angle", angle[:-3], -360, 360)
+        for stop in stops:
+            check_color_attr(where, "gradient stop", stop)
+    elif attr in ("bg", "border-color"):
+        check_color_attr(where, attr, value)
     elif attr == "radius":
-        if not RADIUS.match(value):
-            fail(f"{where}: radius={value!r}")
+        if value not in ("$card", "$item", "$tile", "$drawer", "$full", "full"):
+            check_size(where, attr, value, 0, 1000)
     elif attr == "align":
         if value not in ("start", "center", "end", "stretch"):
             fail(f"{where}: align={value!r}")
@@ -411,21 +622,36 @@ def check_style(where, attr, value):
     elif attr == "shadow":
         if value not in ("none", "sm", "md", "lg"):
             fail(f"{where}: shadow={value!r}")
+    elif attr in ("width", "height", "min-w", "max-w", "min-h", "max-h"):
+        if value in ("full", "100%"):
+            return
+        if value.endswith("%"):
+            if api < 2:
+                fail(f"{where}: {attr}={value!r} requires api = 2")
+            if not 0 < number(f"{where}: {attr}", value[:-1]) <= 100:
+                fail(f"{where}: {attr}={value!r} must be above 0% and at most 100%")
+        else:
+            check_size(where, attr, value, 0, 10000)
     elif attr == "opacity":
-        if not NUMBER.match(value) or not 0 <= float(value) <= 1:
-            fail(f"{where}: opacity={value!r} must be from 0 to 1")
-    elif attr in ("width", "height", "min-w", "max-w", "min-h", "max-h") and value in ("full", "100%"):
-        return
-    elif not NUMBER.match(value):
-        fail(f"{where}: {attr}={value!r} must be a number")
+        check_size(where, attr, value, 0, 1)
+    elif attr == "flex":
+        check_size(where, attr, value, 0, 100)
+    elif attr.startswith("border"):
+        check_size(where, attr, value, 0, 64)
+    elif attr in ("top", "bottom", "left", "right", "inset"):
+        check_size(where, attr, value, -10000, 10000)
+    else:
+        check_size(where, attr, value, 0, 10000)
 
 
-def check_layout(folder, path, kind, options, api):
+def check_layout(folder, path, kind, options, api, literals=None):
     rel = f"{folder.name}/{path.relative_to(folder)}"
+    if kind == "page" and api < 2:
+        fail(f"{rel}: page.xml requires api = 2")
     data = read_limited(path, MAX_TEXT, path.name)
     try:
-        root = ET.fromstring(data)
-    except ET.ParseError as e:
+        root = _components.read_layout(data, api, MAX_TEXT, MAX_LAYOUT_NODES, MAX_LAYOUT_DEPTH)
+    except (ET.ParseError, ValueError) as e:
         fail(f"{rel}: {e}")
     if root.tag not in {"row", "col", "stack", "scroll", "split", "glass", "panel"}:
         fail(f"{rel}: a layout starts with a row, col, stack, scroll, split, glass or panel")
@@ -440,6 +666,8 @@ def check_layout(folder, path, kind, options, api):
             fail(f"{where}: layouts may nest at most {MAX_LAYOUT_DEPTH} deep")
         if tag not in CONTAINERS and tag not in LEAVES:
             fail(f"{where} is not a layout tag")
+        if tag in ("button", "meter") and api < 2:
+            fail(f"{where} requires api = 2")
         if tag in LEAVES and len(el):
             fail(f"{where} can't have children")
         if (el.text or "").strip() or any((child.tail or "").strip() for child in el):
@@ -450,22 +678,22 @@ def check_layout(folder, path, kind, options, api):
             fail(f"{where} must be inside <tabs>")
         for attr, value in el.attrib.items():
             if attr in OWN_ATTRS.get(tag, ()):
+                if attr in ("color", "hover"):
+                    check_color_attr(where, attr, value)
                 continue
             if attr not in STYLE:
                 fail(f"{where}: unknown attribute {attr!r}")
-            check_style(where, attr, value)
+            check_style(where, attr, value, api)
         if tag == "widget":
-            wid = el.get("id")
+            wid = el.get("id", "")
             if "size" in el.attrib:
                 if wid != "game.title" or api < 2:
                     fail(f"{where}: widget size requires game.title and api = 2")
-                value = el.get("size")
-                if not NUMBER.fullmatch(value) or not 16 <= float(value) <= 72:
-                    fail(f"{where}: title size must be between 16 and 72")
+                check_size(where, "size", el.get("size"), 16, 72)
             if wid in API2_WIDGETS.get(kind, ()):
                 if api < 2:
                     fail(f"{where}: {wid} requires api = 2")
-            elif wid not in WIDGETS[kind]:
+            elif wid not in WIDGETS[kind] and not EXT_WIDGET.fullmatch(wid):
                 fail(f"{where}: {wid!r} is not a {kind} widget")
             used.append(wid)
         elif tag == "image":
@@ -474,21 +702,18 @@ def check_layout(folder, path, kind, options, api):
             src = el.get("source")
             if src.startswith("theme:"):
                 check_image(folder, src[len("theme:") :])
-            if el.get("fit", "cover") not in ("cover", "contain"):
+            if el.get("fit", "cover").strip() not in ("cover", "contain"):
                 fail(f"{where}: fit={el.get('fit')!r}")
         elif tag == "text":
-            if "value" not in el.attrib:
-                fail(f"{where}: needs a value")
-            if "size" in el.attrib and not NUMBER.match(el.get("size")):
-                fail(f"{where}: size={el.get('size')!r}")
-            if el.get("weight", "normal") not in ("bold", "normal"):
-                fail(f"{where}: weight={el.get('weight')!r}")
-            if "color" in el.attrib and not PAINT.match(el.get("color")):
-                fail(f"{where}: color={el.get('color')!r}")
+            check_text(where, el, kind, api)
+        elif tag == "button":
+            check_button(where, el, kind)
+        elif tag == "meter":
+            check_meter(where, el, kind)
         elif tag == "when":
             if not el.get("expr"):
                 fail(f"{where}: needs an expr")
-            check_expr(where, el.get("expr"), options, api)
+            check_expr(where, el.get("expr"), options, api, kind)
         elif tag == "tabs":
             ids = [t.get("id") for t in el if t.tag == "tab"]
             if not 1 <= len(ids) <= 12 or any(t.tag != "tab" for t in el):
@@ -498,15 +723,25 @@ def check_layout(folder, path, kind, options, api):
             if el.get("default", ids[0]) not in ids:
                 fail(f"{where}: default={el.get('default')!r} names no tab")
         elif tag == "tab":
-            if not el.get("id") or not ID.match(el.get("id").replace("_", "-")):
+            if not re.fullmatch(r"[a-z0-9_-]{1,40}", el.get("id", "")):
                 fail(f"{where}: needs an id")
             label = el.get("label", "")
-            if not label or (label.startswith("@") and label not in TAB_LABELS) or len(label) > 40:
+            check_line(f"{where}: label", label, MAX_TAB_LABEL)
+            if label.startswith("@") and label not in TAB_LABELS:
                 fail(f"{where}: label={label!r}")
+        if literals is not None and tag in ("text", "button", "tab"):
+            # Only explicit literals from the expanded XML are translatable.
+            # Sharing one text across several controls keeps the shortest limit.
+            source = el.get("value" if tag == "text" else "label", "").strip()
+            if source and not source.startswith("@") and "{" not in source and "}" not in source:
+                limit = {"text": MAX_TEXT_VALUE, "button": MAX_BUTTON_LABEL, "tab": MAX_TAB_LABEL}[tag]
+                literals[source] = min(limit, literals.get(source, limit))
         for child in el:
             walk(child, tag, depth + 1)
 
     walk(root, None, 1)
+    if kind == "page" and "page.content" not in used:
+        fail(f"{rel}: a page needs page.content")
     if kind == "shell":
         has = set(used)
         if not ("header.bar" in has or {"nav.menu_button", "search.box"} <= has):
@@ -517,6 +752,33 @@ def check_layout(folder, path, kind, options, api):
 
 
 # ---- theme.toml -----------------------------------------------------------
+
+
+def check_translations(tid, tables, api):
+    if api < 2:
+        fail(f"{tid}: translations requires api = 2")
+    if not isinstance(tables, dict) or len(tables) > MAX_LOCALES:
+        fail(f"{tid}: translations must hold up to {MAX_LOCALES} locale tables")
+    locales = set()
+    for locale, table in tables.items():
+        where = f"{tid}: translations.{locale}"
+        code = locale.lower().replace("_", "-")
+        if not re.fullmatch(r"[A-Za-z]{2,3}([-_][A-Za-z]{2})?", locale) or code in locales:
+            fail(f"{where}: invalid or repeated locale")
+        locales.add(code)
+        if not isinstance(table, dict) or len(table) > MAX_TRANSLATIONS:
+            fail(f"{where}: must hold up to {MAX_TRANSLATIONS} translations")
+        keys = set()
+        for raw, value in table.items():
+            if not isinstance(value, str):
+                fail(f"{where}: {raw!r} needs a text translation")
+            for text in (raw, value):
+                check_line(where, text, MAX_TEXT_VALUE)
+                if not text.strip() or text.strip().startswith("@") or "{" in text or "}" in text:
+                    fail(f"{where}: use non-empty literals without braces or a leading @")
+            if raw.strip() in keys:
+                fail(f"{where}: {raw.strip()!r} is given twice")
+            keys.add(raw.strip())
 
 
 def check_manifest(folder):
@@ -596,9 +858,23 @@ def check_manifest(folder):
     check_tokens(f"{tid}: tokens", m.get("tokens", {}))
     check_fonts(folder, m.get("fonts", {}))
 
+    if "translations" in m:
+        check_translations(tid, m["translations"], api)
+    extensions = m.get("extensions", {})
+    if not isinstance(extensions, dict) or set(extensions) - {"supports", "auto_place"}:
+        fail(f"{tid}: [extensions] accepts supports and auto_place only")
+    if not isinstance(extensions.get("auto_place", True), bool):
+        fail(f"{tid}: extensions.auto_place must be true or false")
+    supports = extensions.get("supports", [])
+    if not isinstance(supports, list) or len(supports) > 64 or not all(isinstance(v, str) and re.fullmatch(EXT_ID, v) for v in supports):
+        fail(f"{tid}: extensions.supports must list up to 64 extension ids")
+
     interface = m.get("interface", {})
-    if not isinstance(interface, dict) or set(interface) - {"tabs"}:
-        fail(f"{tid}: [interface] accepts tabs only")
+    if not isinstance(interface, dict) or set(interface) - {"tabs", "hide"}:
+        fail(f"{tid}: [interface] accepts tabs and hide only")
+    hide = interface.get("hide", [])
+    if not isinstance(hide, list) or not all(isinstance(v, str) and v in _extensions.UI_PARTS for v in hide):
+        fail(f"{tid}: interface.hide must list parts of the UI that can be hidden")
     tabs = interface.get("tabs", [])
     if not isinstance(tabs, list):
         fail(f"{tid}: interface.tabs must be a list of pages")
@@ -756,12 +1032,21 @@ def entry(folder, base, package_base, pack_dir):
         read_limited(folder / "README.md", MAX_TEXT, "README.md")
 
     layouts = {}
+    literals = {} if "translations" in m else None
     layout_dir = folder / "layouts"
     if layout_dir.exists():
         for path in sorted(layout_dir.iterdir()):
             if path.suffix != ".xml" or path.stem not in LAYOUTS:
                 fail(f"{tid}: layouts/{path.name} is not one of {', '.join(f'{k}.xml' for k in LAYOUTS)}")
-            layouts[path.stem] = check_layout(folder, path, path.stem, options, m["api"])
+            layouts[path.stem] = check_layout(folder, path, path.stem, options, m["api"], literals)
+    for locale, table in m.get("translations", {}).items():
+        for source, value in table.items():
+            key = source.strip()
+            limit = literals.get(key)
+            if limit is None:
+                fail(f"{tid}: translations.{locale}: no layout uses the literal {key!r}")
+            if len(value.strip()) > limit:
+                fail(f"{tid}: translations.{locale}.{key!r} is longer than {limit} characters")
     for path in sorted((folder / "images").glob("*")) if (folder / "images").exists() else []:
         check_image(folder, f"images/{path.name}")
     for path in sorted((folder / "icons").glob("*")) if (folder / "icons").exists() else []:
@@ -800,10 +1085,12 @@ def entry(folder, base, package_base, pack_dir):
             "schemes": schemes,
             "variants": [{"id": v["id"], "name": v["name"]} for v in variants],
             "options": [option_entry(o) for o in options.values()],
-            "layouts": sorted(layouts),
+            "layouts": sorted(layouts.keys() & set(LEGACY_LAYOUTS)),
             "preview": ref(f"{base}{folder.name}/preview.webp", preview),
         }
     )
+    if "page" in layouts:
+        out["extraLayouts"] = ["page"]
     if preview_light is not None:
         out["previewLight"] = ref(f"{base}{folder.name}/preview-light.webp", preview_light)
     out["package"] = ref(f"{package_base}{name}", package)
