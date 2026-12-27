@@ -6,6 +6,12 @@ from scripts.kinds import extensions
 
 
 class DesktopPermissions(unittest.TestCase):
+    def test_desktop_control_is_a_separate_grant_from_the_grid_policy(self):
+        manifest = {"permissions": {"ui": {"desktop": True}}}
+        self.assertEqual(extensions.summary(manifest), [
+            (extensions.LOW, "Reads the library view and can change filters, set search or open desktop pages and dialogs on a click"),
+        ])
+
     def test_extension_regions_keep_the_ui_permission_summary(self):
         manifest = {
             "permissions": {"ui": {"layout": True}},

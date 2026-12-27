@@ -411,6 +411,8 @@ def summary(m):
             out.append((MEDIUM, f"Runs every {short_duration_text(b['playing'])} while you play"))
     if ui.get("layout"):
         out.append((LOW, "Changes how the library is laid out"))
+    if ui.get("desktop"):
+        out.append((LOW, "Reads the library view and can change filters, set search or open desktop pages and dialogs on a click"))
     if ui.get("notifications"):
         out.append((LOW, "Shows system notifications"))
     contributes = m.get("contributes", {})
