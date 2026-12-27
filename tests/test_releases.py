@@ -3,6 +3,9 @@
 import hashlib
 import io
 import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
 import unittest
 import zipfile
 from unittest.mock import patch
@@ -89,6 +92,21 @@ author = "Owner"
             with self.subTest(key=key), self.assertRaises(addons.Fail):
                 self.entry["previous"] = [{**self.source("1.0.0"), key: "another"}]
                 addons.build("metadata")
+
+    def test_pin_keeps_independent_files_and_the_earlier_minimum(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        path = root / "metadata" / "entries" / "demo.json"
+        path.parent.mkdir(parents=True)
+        old = dict(self.source("1.0.0"), minHeronite="2.6.0")
+        path.write_text(json.dumps({**self.entry, **old}))
+        args = SimpleNamespace(kind="metadata", id="demo", repo=root, keep_current=True, min_heronite="2.7.0")
+        with patch.object(addons, "ROOT", root), patch.object(addons, "git", return_value="a" * 40), \
+                patch.object(addons.subprocess, "run", return_value=SimpleNamespace(stdout=b"new version")):
+            addons.cmd_pin(args)
+        updated = json.loads(path.read_text())
+        self.assertEqual(updated["previous"], [old])
+        self.assertNotEqual(updated["files"], old["files"])
+        self.assertEqual(updated["minHeronite"], "2.7.0")
 
     def test_bad_or_ambiguous_releases_do_not_publish(self):
         self.entry.update(self.source("1.0.0"))

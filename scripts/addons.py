@@ -29,6 +29,7 @@ sent to another host. No third-party packages.
 """
 
 import argparse
+import copy
 import hashlib
 import importlib.util
 import io
@@ -757,7 +758,7 @@ def cmd_pin(args):
     e = json.loads(path.read_text(encoding="utf-8"))
     if args.keep_current:
         keys = ENTRY_FILES[kind] | {"minHeronite"}
-        e.setdefault("previous", []).insert(0, {key: value for key, value in e.items() if key in keys})
+        e.setdefault("previous", []).insert(0, {key: copy.deepcopy(value) for key, value in e.items() if key in keys})
     if args.min_heronite is not None:
         if version_key(args.min_heronite) is None:
             fail("--min-heronite needs a semantic version")
@@ -801,10 +802,18 @@ def cmd_pin(args):
             version, suffix = tomllib.loads(blob(f"{theme_dir}/theme.toml").decode())["version"], THEMES.SUFFIX
         packages = str(PurePosixPath(pinned(e["package"]["url"])[3]).parent)
         e["package"]["url"], file_path = moved(e["package"]["url"], f"{packages}/{eid}-{version}{suffix}")
-        e["package"]["sha256"] = hashlib.sha256(blob(file_path)).hexdigest()
-        for key in ("preview", "previewLight"):
-            if key in e:
-                e[key], _ = moved(e[key])
+        archive = blob(file_path)
+        e["package"]["sha256"] = hashlib.sha256(archive).hexdigest()
+        e["preview"], _ = moved(e["preview"])
+        if kind == "themes":
+            with zipfile.ZipFile(io.BytesIO(archive)) as package:
+                if "preview-light.webp" in package.namelist():
+                    if "previewLight" in e:
+                        e["previewLight"], _ = moved(e["previewLight"])
+                    else:
+                        e["previewLight"], _ = moved(e["preview"], f"{theme_dir}/preview-light.webp")
+                else:
+                    e.pop("previewLight", None)
     path.write_text(json.dumps(e, indent=2) + "\n", encoding="utf-8")
     print(f"{path.relative_to(ROOT)} now points at {commit[:12]} (push that commit before the pull request)")
 
