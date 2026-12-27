@@ -1,0 +1,9 @@
+{
+  "id": "nintendo-library",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/44dda3137ce000738f5873864e1bdd6a5e5a5c06/extensions/packages/nintendo-library-1.0.0.heronite-ext",
+    "sha256": "fbe620ab4bf80632840aa8736af96c510f53898f67f2c66871a0d1fa60f18534"
+  }
+}
