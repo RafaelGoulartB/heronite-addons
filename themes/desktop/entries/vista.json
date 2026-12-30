@@ -1,0 +1,11 @@
+{
+  "id": "vista",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/packages/vista-1.0.0.heronite-theme",
+    "sha256": "34d7c4059d12b5237886553cb8df856f2e67534adbd3a9930ab49cb7343aaa15"
+  },
+  "preview": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/vista/preview.webp",
+  "previewLight": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/vista/preview-light.webp"
+}

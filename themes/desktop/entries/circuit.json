@@ -1,0 +1,11 @@
+{
+  "id": "circuit",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/packages/circuit-1.0.0.heronite-theme",
+    "sha256": "fa2d9e75146f3a484e49d4c6ba8dd37c5220efbd88ddbbd4d9738e09d4e785df"
+  },
+  "preview": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/circuit/preview.webp",
+  "previewLight": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/circuit/preview-light.webp"
+}

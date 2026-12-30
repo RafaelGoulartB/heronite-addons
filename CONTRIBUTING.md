@@ -84,6 +84,59 @@ An extension:
 colours, fields) is read from the files themselves. Do not edit
 `index.json`: it is rebuilt after the merge.
 
+## Keeping an older release available
+
+The same entry can serve several versions of Heronite. Put the newest
+release's pins at the top. When it needs a newer API, theme format or app
+feature, copy the earlier file pins to `previous` before replacing them.
+List the retained releases in descending semantic version order. Each one
+uses the same id, owner and repository. It supplies **all** its own files.
+
+For example, an extension can use new desktop controls while keeping its
+older version available to Heronite 2.5.0.
+
+```json
+{
+  "id": "shelves",
+  "owner": "your-github-login",
+  "repository": "https://github.com/your-github-login/shelves",
+  "minHeronite": "2.6.0",
+  "package": {
+    "url": "https://raw.githubusercontent.com/your-github-login/shelves/<new-commit>/shelves-2.0.0.heronite-ext",
+    "sha256": "<new SHA-256>"
+  },
+  "previous": [
+    {
+      "package": {
+        "url": "https://raw.githubusercontent.com/your-github-login/shelves/<old-commit>/shelves-1.3.0.heronite-ext",
+        "sha256": "<old SHA-256>"
+      }
+    }
+  ]
+}
+```
+
+- For a theme, retain the package and its previews together. See
+  [Bento Grid](themes/desktop/entries/bento-grid.json).
+- For a metadata source, retain the entire `files` object with both files.
+- API and format numbers come from each package. Use `minHeronite` for an
+  additional, inclusive app requirement within the same contract. Include
+  any earlier minimum alongside that release's own pins. A release with an
+  explicit minimum goes only to readers that understand release selection.
+  The catalog requires a minimum for new desktop widget regions, workflow
+  or panel replacements and the desktop permission. Set it for scripts
+  that require newer features such as HUI `layout` or `disclosure` nodes
+  too. The catalog cannot tell which nodes a script creates at runtime.
+- No history is needed when a higher version works for everyone the old
+  version supported. Never change the files of an already published version.
+  Keep old assets online while a release remains listed. When moving a
+  repository, update every pin and preserve the exact bytes of each file.
+
+For local clones, `python3 scripts/addons.py pin --repo PATH --keep-current
+--min-heronite 2.6.0 extensions shelves` saves the current pins and updates
+the entry. Omit `--min-heronite` when the new package's contract alone
+expresses the requirement.
+
 ## 3. The pull request
 
 The `check` workflow then:
@@ -94,8 +147,9 @@ The `check` workflow then:
   package, its manifest and what it asks for);
 - makes sure every address is pinned and in the repository you name;
 - for a change to an existing entry: that you are its `owner`, and that
-  the version is higher than the one listed;
-- writes a summary with a link to what changed between the two commits.
+  each changed package has a higher version and older clients still have a compatible release;
+- shows which release Heronite 2.5.0 will see, if any, and links to what
+  changed between the two commits.
 
 A maintainer then reviews what a machine cannot: the licence (yours and
 your fonts'), the right to use the pictures, a name without others'

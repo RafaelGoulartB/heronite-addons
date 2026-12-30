@@ -13,6 +13,15 @@ refused by the app, so every update goes through a pull request here. The
 lists name each add-on's code as it was approved (`repo`: its folder at
 the pinned commit), and the app's gallery links to it.
 
+## Compatible releases
+
+One list URL works across app versions. The original `themes` or
+`extensions` array contains one legacy release per id when available.
+Heronite 2.5.0 only reads that array. The optional `releases` array
+contains complete additional releases, including new ids. Newer readers
+select the highest compatible version per id. See
+[how to retain an older release](CONTRIBUTING.md#keeping-an-older-release-available).
+
 ## Kinds
 
 | Kind | Folder | The app reads | State |
@@ -54,6 +63,11 @@ python3 scripts/addons.py pin --repo PATH KIND ID   # point an entry at a clone'
 
 `--local OWNER/REPO=PATH` reads a repository from a clone instead of the
 network (`git show <commit>:<path>`); `GH_TOKEN` reads private repositories.
+
+Run `python3 -m unittest discover -s tests` to check the validators.
+Set `HERONITE_CLI` to the path of a local Heronite binary to also compare
+the supported layout controls, fields, actions and replacement points with
+that build. The comparison uses the two offline `capabilities` commands.
 
 **Trying the lists in Heronite.** `python3 scripts/addons.py mirror mirror`
 writes the lists with every file beside them under `mirror/` (ignored by

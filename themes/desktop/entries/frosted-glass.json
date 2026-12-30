@@ -3,9 +3,19 @@
   "owner": "RafaelGoulartB",
   "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
   "package": {
-    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e1a903cc59e945956652fccdcf78570c6f627931/themes/desktop/packages/frosted-glass-1.0.1.heronite-theme",
-    "sha256": "c7f46e1d08005989777c21871d2db29d045199bbcc0c41982cb9d4a1444548dc"
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/packages/frosted-glass-1.1.0.heronite-theme",
+    "sha256": "2a6751cb7b81af3dd1ec70427c986f1bc3f5cb22f23e809b53fe61546414b3ff"
   },
-  "preview": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e1a903cc59e945956652fccdcf78570c6f627931/themes/desktop/frosted-glass/preview.webp",
-  "previewLight": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e1a903cc59e945956652fccdcf78570c6f627931/themes/desktop/frosted-glass/preview-light.webp"
+  "preview": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/frosted-glass/preview.webp",
+  "previewLight": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/frosted-glass/preview-light.webp",
+  "previous": [
+    {
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e1a903cc59e945956652fccdcf78570c6f627931/themes/desktop/packages/frosted-glass-1.0.1.heronite-theme",
+        "sha256": "c7f46e1d08005989777c21871d2db29d045199bbcc0c41982cb9d4a1444548dc"
+      },
+      "preview": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e1a903cc59e945956652fccdcf78570c6f627931/themes/desktop/frosted-glass/preview.webp",
+      "previewLight": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/e1a903cc59e945956652fccdcf78570c6f627931/themes/desktop/frosted-glass/preview-light.webp"
+    }
+  ]
 }
