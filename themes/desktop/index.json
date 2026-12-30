@@ -212,5 +212,440 @@
       },
       "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/e1a903cc59e945956652fccdcf78570c6f627931/themes/desktop/frosted-glass"
     }
+  ],
+  "releases": [
+    {
+      "id": "bento-grid",
+      "name": "Bento Grid",
+      "version": "1.1.0",
+      "api": 2,
+      "kind": "desktop",
+      "author": "Heronite",
+      "license": "MIT",
+      "description": "A poster, a widescreen scene and your play history in a flexible grid. Move the library to either side. Lime, Coral or Lilac on graphite and porcelain.",
+      "tags": [
+        "tiles",
+        "grid",
+        "bold",
+        "dark",
+        "light"
+      ],
+      "base": "dark",
+      "schemes": [
+        "dark",
+        "light"
+      ],
+      "variants": [
+        {
+          "id": "coral",
+          "name": "Coral"
+        },
+        {
+          "id": "lilac",
+          "name": "Lilac"
+        }
+      ],
+      "options": [
+        {
+          "id": "library_right",
+          "label": "Library column on the right",
+          "type": "switch",
+          "default": false
+        },
+        {
+          "id": "cover_tile",
+          "label": "Cover tile on the game page",
+          "type": "switch",
+          "default": true
+        },
+        {
+          "id": "stats_tile",
+          "label": "Facts tile on the game page",
+          "type": "switch",
+          "default": true
+        }
+      ],
+      "layouts": [
+        "card",
+        "drawer",
+        "focus",
+        "shell"
+      ],
+      "preview": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/bento-grid/preview.webp",
+        "sha256": "dd37dda6379bc5c2a8aed4f315f091069d9ecce0a7470f94209b06ea69d334a0",
+        "size": 92996
+      },
+      "previewLight": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/bento-grid/preview-light.webp",
+        "sha256": "3d1008a899a3f46f757e289f7afdfdd9d318a7fe12ed7854eafd18486c91119d",
+        "size": 92058
+      },
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/packages/bento-grid-1.1.0.heronite-theme",
+        "sha256": "ddde2b1ff0008db21169bd411d4c6656ac0df89f607c6ac5ac0cddf6b00992e1",
+        "size": 192422
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/bento-grid"
+    },
+    {
+      "id": "circuit",
+      "name": "Circuit",
+      "version": "1.0.0",
+      "api": 2,
+      "kind": "desktop",
+      "author": "Heronite",
+      "license": "MIT",
+      "description": "A tight poster grid, pixel icons and a bottom control bar. Expand it for details or use the two-pane game page. Turquoise and yellow, violet and mint, or red and ivory.",
+      "tags": [
+        "grid",
+        "compact",
+        "pixel",
+        "retro",
+        "dark",
+        "light"
+      ],
+      "base": "dark",
+      "schemes": [
+        "dark",
+        "light"
+      ],
+      "variants": [
+        {
+          "id": "plasma",
+          "name": "Plasma"
+        },
+        {
+          "id": "rally",
+          "name": "Rally"
+        }
+      ],
+      "options": [
+        {
+          "id": "show_titles",
+          "label": "Titles under the covers",
+          "type": "switch",
+          "default": true
+        },
+        {
+          "id": "show_dots",
+          "label": "Coloured status dots",
+          "type": "switch",
+          "default": true
+        },
+        {
+          "id": "scene",
+          "label": "Artwork beside the controls on the game page",
+          "type": "switch",
+          "default": true
+        }
+      ],
+      "layouts": [
+        "card",
+        "drawer",
+        "focus",
+        "shell"
+      ],
+      "preview": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/circuit/preview.webp",
+        "sha256": "948605c2293e82516dfd092b1c1b3441b500708e1e75b2fdfc01f499710906db",
+        "size": 170972
+      },
+      "previewLight": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/circuit/preview-light.webp",
+        "sha256": "ee2321250ee0d68332a3ff0e9f609ae2411cf129cc391753087d1645734be2c8",
+        "size": 173216
+      },
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/packages/circuit-1.0.0.heronite-theme",
+        "sha256": "fa2d9e75146f3a484e49d4c6ba8dd37c5220efbd88ddbbd4d9738e09d4e785df",
+        "size": 400122
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/circuit"
+    },
+    {
+      "id": "classic-client",
+      "name": "Classic Client",
+      "version": "1.1.0",
+      "api": 2,
+      "kind": "desktop",
+      "author": "Heronite",
+      "license": "MIT",
+      "description": "A compact list, a panoramic banner and a dedicated strip for Play. See your last session beside the controls and jump straight to Downloads or Statistics. Navy, Olive or Midnight.",
+      "tags": [
+        "classic",
+        "sidebar",
+        "navy",
+        "dark",
+        "light"
+      ],
+      "base": "dark",
+      "schemes": [
+        "dark",
+        "light"
+      ],
+      "variants": [
+        {
+          "id": "olive",
+          "name": "Olive"
+        },
+        {
+          "id": "midnight",
+          "name": "Midnight"
+        }
+      ],
+      "options": [
+        {
+          "id": "compact_hero",
+          "label": "Shorter hero art on the game page",
+          "type": "switch",
+          "default": false
+        },
+        {
+          "id": "card_titles",
+          "label": "Titles under the covers",
+          "type": "switch",
+          "default": false
+        }
+      ],
+      "layouts": [
+        "card",
+        "drawer",
+        "focus",
+        "shell"
+      ],
+      "preview": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/classic-client/preview.webp",
+        "sha256": "3424fcd305fa627bf72f8ad74283fbda47cebed3f5d593fbf23d4b7d2422e2ed",
+        "size": 74996
+      },
+      "previewLight": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/classic-client/preview-light.webp",
+        "sha256": "8223315088b7d8601442b570124e155f1286c116c48a9ae25b115d7c7dd78d84",
+        "size": 73798
+      },
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/packages/classic-client-1.1.0.heronite-theme",
+        "sha256": "08ef930be83f2c77590b89a597bd7d635a6bfec984699f0e3e8e191cc0411221",
+        "size": 156366
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/classic-client"
+    },
+    {
+      "id": "folio",
+      "name": "Folio",
+      "version": "1.0.0",
+      "api": 2,
+      "kind": "desktop",
+      "author": "Heronite",
+      "license": "MIT",
+      "description": "A reading room for your games. Framed covers, Atkinson Hyperlegible headings and fine rules on warm paper or dark walnut. Choose Terracotta, Pine or Cobalt.",
+      "tags": [
+        "editorial",
+        "reading",
+        "minimalist",
+        "light",
+        "dark"
+      ],
+      "base": "light",
+      "schemes": [
+        "dark",
+        "light"
+      ],
+      "variants": [
+        {
+          "id": "pine",
+          "name": "Pine"
+        },
+        {
+          "id": "cobalt",
+          "name": "Cobalt"
+        }
+      ],
+      "options": [
+        {
+          "id": "framed_cover",
+          "label": "Show the framed cover on the game page",
+          "type": "switch",
+          "default": true
+        },
+        {
+          "id": "play_history",
+          "label": "Show play history",
+          "type": "switch",
+          "default": true
+        }
+      ],
+      "layouts": [
+        "card",
+        "drawer",
+        "focus",
+        "shell"
+      ],
+      "preview": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/folio/preview.webp",
+        "sha256": "43375e2ac4380a7c6c69b10761ed34398ea569d560605294e189a4a1c6e3d397",
+        "size": 74456
+      },
+      "previewLight": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/folio/preview-light.webp",
+        "sha256": "128590e52a8c34d4075a03ce1246881d52ff89b4fc7343101742973059b8eb1a",
+        "size": 74706
+      },
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/packages/folio-1.0.0.heronite-theme",
+        "sha256": "291a45d3cd181febc62f8c270507942b1442405bd581a8959a05abbedbe5693d",
+        "size": 188018
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/folio"
+    },
+    {
+      "id": "frosted-glass",
+      "name": "Frosted Glass",
+      "version": "1.1.0",
+      "api": 2,
+      "kind": "desktop",
+      "author": "Heronite",
+      "license": "MIT",
+      "description": "Translucent panes pick up the colours of the scene behind them. Browse game details in tabs, switch to a quiet header or take the library to the window edges.",
+      "tags": [
+        "glass",
+        "calm",
+        "banner",
+        "dark",
+        "light"
+      ],
+      "base": "dark",
+      "schemes": [
+        "dark",
+        "light"
+      ],
+      "variants": [
+        {
+          "id": "mint",
+          "name": "Mint"
+        },
+        {
+          "id": "rose",
+          "name": "Rose"
+        }
+      ],
+      "options": [
+        {
+          "id": "flush_panels",
+          "label": "Panels flush with the window edges",
+          "type": "switch",
+          "default": false
+        },
+        {
+          "id": "quiet_header",
+          "label": "Game page without the banner",
+          "type": "switch",
+          "default": false
+        },
+        {
+          "id": "cover_in_hero",
+          "label": "Show the cover in the banner",
+          "type": "switch",
+          "default": true
+        }
+      ],
+      "layouts": [
+        "card",
+        "drawer",
+        "focus",
+        "shell"
+      ],
+      "preview": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/frosted-glass/preview.webp",
+        "sha256": "b42d1b2179483a11323f28006a33722c2cb22f9ef740bbb8978836d3689a3b3e",
+        "size": 97232
+      },
+      "previewLight": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/frosted-glass/preview-light.webp",
+        "sha256": "ac361fe09885815ef2f97b276f1875283d9d6f21bd77a77ebc86bb6624fbad42",
+        "size": 96870
+      },
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/packages/frosted-glass-1.1.0.heronite-theme",
+        "sha256": "2a6751cb7b81af3dd1ec70427c986f1bc3f5cb22f23e809b53fe61546414b3ff",
+        "size": 201853
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/frosted-glass"
+    },
+    {
+      "id": "vista",
+      "name": "Vista",
+      "version": "1.0.0",
+      "api": 2,
+      "kind": "desktop",
+      "author": "Heronite",
+      "license": "MIT",
+      "description": "Cinematic artwork from edge to edge, with a slim library on either side. Use game logos or plain titles, and shorten the scene for a low window. Iris, Ember or Glacier.",
+      "tags": [
+        "cinematic",
+        "dark",
+        "artwork",
+        "minimal",
+        "light"
+      ],
+      "base": "dark",
+      "schemes": [
+        "dark",
+        "light"
+      ],
+      "variants": [
+        {
+          "id": "ember",
+          "name": "Ember"
+        },
+        {
+          "id": "glacier",
+          "name": "Glacier"
+        }
+      ],
+      "options": [
+        {
+          "id": "rail_left",
+          "label": "Library on the left",
+          "type": "switch",
+          "default": false
+        },
+        {
+          "id": "use_logos",
+          "label": "Use game logos when available",
+          "type": "switch",
+          "default": true
+        },
+        {
+          "id": "short_scene",
+          "label": "Shorter artwork",
+          "type": "switch",
+          "default": false
+        }
+      ],
+      "layouts": [
+        "card",
+        "drawer",
+        "focus",
+        "shell"
+      ],
+      "preview": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/vista/preview.webp",
+        "sha256": "722df38cc2010b9ccf4d49d924e9f028f8b425ced9b7fc007779d08463794ef4",
+        "size": 88622
+      },
+      "previewLight": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/vista/preview-light.webp",
+        "sha256": "c74ed8a8c7f6eca2b13395f9b3ff60a5f74a3e11947d79f80152c45174eb2756",
+        "size": 86888
+      },
+      "package": {
+        "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/packages/vista-1.0.0.heronite-theme",
+        "sha256": "34d7c4059d12b5237886553cb8df856f2e67534adbd3a9930ab49cb7343aaa15",
+        "size": 182538
+      },
+      "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/51f87043440bd51970b3867303c6c1cd6f976692/themes/desktop/vista"
+    }
   ]
 }
