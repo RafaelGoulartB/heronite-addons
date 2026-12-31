@@ -80,6 +80,38 @@
       "repo": "https://github.com/TIGamingTV/HeroniteCustomImporter/releases/tag/v1.2"
     },
     {
+      "id": "epic-accounts",
+      "name": "Cuentas Epic",
+      "version": "1.2.0",
+      "api": 1,
+      "author": "sullivan",
+      "description": "Respaldar y cargar varias cuentas de Epic en Heronite sin cerrar sesión en el launcher: guarda el user.json de Legendary en el almacenamiento del plugin y lo restaura al cambiar de cuenta.",
+      "os": [],
+      "hosts": [],
+      "permissionsDigest": "d91138fa05d5494dfeeba47cc56259c2433b24a045ef6473eac1443945438664",
+      "riskSummary": {
+        "level": "high",
+        "items": [
+          {
+            "level": "high",
+            "title": "Reads, changes and moves things in a folder you choose"
+          },
+          {
+            "level": "low",
+            "title": "Keeps passwords or keys in your system's keyring"
+          }
+        ]
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/Sulli05/heronite-epic-accounts",
+      "package": {
+        "url": "https://github.com/Sulli05/heronite-epic-accounts/releases/download/v1.2.0/epic-accounts-1.2.0.heronite-ext",
+        "sha256": "b3147d53562e3b5f17798edd278def9774459d39c549ad0b8eb970b09b54e5bf",
+        "size": 8766
+      },
+      "repo": "https://github.com/Sulli05/heronite-epic-accounts/releases/tag/v1.2.0"
+    },
+    {
       "id": "google-play-library",
       "name": "Mobile Game Library",
       "version": "1.0.0",
