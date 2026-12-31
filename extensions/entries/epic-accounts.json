@@ -3,7 +3,7 @@
   "owner": "Sulli05",
   "repository": "https://github.com/Sulli05/heronite-epic-accounts",
   "package": {
-    "url": "https://raw.githubusercontent.com/Sulli05/heronite-epic-accounts/0ad4e03d0acfd37c06915a6414cd89e14c700c22/epic-accounts-1.1.0.heronite-ext",
-    "sha256": "56f9587f3a2dcddd7b239de04ff7d24be879b8d16e888ed223d9f6753f194dad"
+    "url": "https://github.com/Sulli05/heronite-epic-accounts/releases/download/v1.2.0/epic-accounts-1.2.0.heronite-ext",
+    "sha256": "b3147d53562e3b5f17798edd278def9774459d39c549ad0b8eb970b09b54e5bf"
   }
 }
