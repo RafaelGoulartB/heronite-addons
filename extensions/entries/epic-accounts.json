@@ -1,0 +1,9 @@
+{
+  "id": "epic-accounts",
+  "owner": "Sulli05",
+  "repository": "https://github.com/Sulli05/heronite-epic-accounts",
+  "package": {
+    "url": "https://github.com/Sulli05/heronite-epic-accounts/releases/download/v1.2.0/epic-accounts-1.2.0.heronite-ext",
+    "sha256": "b3147d53562e3b5f17798edd278def9774459d39c549ad0b8eb970b09b54e5bf"
+  }
+}
