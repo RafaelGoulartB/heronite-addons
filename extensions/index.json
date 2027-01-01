@@ -649,5 +649,40 @@
       },
       "repo": "https://github.com/RafaelGoulartB/heronite-addons-official/tree/faebd559feb8f61735edf31f29813c3a0cfe11aa/extensions/packages"
     }
+  ],
+  "releases": [
+    {
+      "id": "game-web-search",
+      "name": "Game Web Search",
+      "version": "1.0.0",
+      "api": 1,
+      "author": "nativedodger",
+      "description": "Search websites for a game in your library using editable search URLs.",
+      "os": [],
+      "hosts": [],
+      "permissionsDigest": "1560a0f5636b04bbd9892697a3f968bd4be4dd3f5dadb65f3129563f168bf89d",
+      "riskSummary": {
+        "level": "medium",
+        "items": [
+          {
+            "level": "medium",
+            "title": "Connects to an account you sign in to"
+          },
+          {
+            "level": "low",
+            "title": "Reads your library's games (titles, platforms, statuses)"
+          }
+        ]
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/nativedodger/heronite-game-web-search",
+      "package": {
+        "url": "https://github.com/nativedodger/heronite-game-web-search/releases/download/v1.0.0/game-web-search-1.0.0.heronite-ext",
+        "sha256": "0beb673aa1a09b091067993568e8a094e107d318853f95a15c287a71ff131bce",
+        "size": 4907
+      },
+      "repo": "https://github.com/nativedodger/heronite-game-web-search/releases/tag/v1.0.0",
+      "minHeronite": "2.6.0"
+    }
   ]
 }
