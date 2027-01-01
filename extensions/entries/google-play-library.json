@@ -3,7 +3,7 @@
   "owner": "RafaelGoulartB",
   "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
   "package": {
-    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/ace949ed30c8d187ce5c5520a87e45ba3794ab43/extensions/packages/google-play-library-1.0.0.heronite-ext",
-    "sha256": "252c623dbcdb22370f78150eb28d1efdbddca3e57ec94b332978b216a5019b96"
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/c251c906901350b91c4bd61a172582b6b82a4c9c/extensions/packages/google-play-library-1.0.1.heronite-ext",
+    "sha256": "1d1f1bc02d524cf3871704db4442036ed28dbc9c5dfd6b1a7c0e08349a34a154"
   }
 }

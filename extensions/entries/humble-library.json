@@ -1,0 +1,9 @@
+{
+  "id": "humble-library",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/c251c906901350b91c4bd61a172582b6b82a4c9c/extensions/packages/humble-library-1.0.0.heronite-ext",
+    "sha256": "c5c3b846711c5284f7f04b774fa68e0ba1a78ed0ff1c9b3ced2a1b52bef7dd68"
+  }
+}
