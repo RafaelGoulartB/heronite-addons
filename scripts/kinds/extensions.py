@@ -372,6 +372,8 @@ def summary(m):
     if lib.get("store"):
         name = m.get("library", {}).get("name", "a store")
         out.append((HIGH, f"Adds the games of {name} to your library"))
+        if "pc-download" in m.get("library", {}).get("install", []):
+            out.append((HIGH, f"Offers PC games and installers from {name}"))
     for key, level, title in (
         ("observe", LOW, "Knows when you start and stop games"),
         ("hook", MEDIUM, "Adjusts how a game starts"),

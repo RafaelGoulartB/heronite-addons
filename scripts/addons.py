@@ -415,6 +415,9 @@ def build_extension(eid, e, tmp):
     package = checked(e["package"]["url"], e["package"]["sha256"], LIMIT["extension"])
     out, files = kind_checks(EXTENSIONS.entry, package)
     manifest = kind_checks(EXTENSIONS.manifest_of, files)
+    if "pc-download" in manifest.get("library", {}).get("install", []):
+        if "minHeronite" not in e or version_key(e["minHeronite"]) < version_key("2.7.0"):
+            fail(f"{eid}: set minHeronite to 2.7.0 or later for PC downloads")
     if EXTENSIONS.needs_desktop_controls(manifest) and "minHeronite" not in e:
         fail(f"{eid}: set minHeronite for desktop extension controls introduced after 2.5.0")
     file_name = PurePosixPath(urllib.parse.urlsplit(e["package"]["url"]).path).name

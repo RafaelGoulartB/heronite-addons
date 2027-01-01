@@ -86,6 +86,21 @@ author = "Owner"
         self.assertEqual(files["demo.heronite-ext"], self.files[old["package"]["url"]])
         self.assertEqual(files["packages/demo-2.0.0.heronite-ext"], self.files[new["package"]["url"]])
 
+    def test_pc_install_requires_a_compatible_host_and_lists_the_risk(self):
+        store = '[permissions.library]\nstore = true\n[library]\nstore = "demo"\nname = "Demo Store"'
+        old = self.extension("1.0.0", store)
+        self.entry.update(self.extension("1.1.0", store + '\ninstall = ["pc-download"]'), previous=[old])
+        with self.assertRaisesRegex(addons.Fail, "minHeronite"):
+            addons.build("extensions")
+        self.entry["minHeronite"] = "2.6.0"
+        with self.assertRaisesRegex(addons.Fail, "minHeronite"):
+            addons.build("extensions")
+        self.entry["minHeronite"] = "2.7.0"
+        result, _ = addons.build("extensions")
+        risk = {"level": "high", "title": "Offers PC games and installers from Demo Store"}
+        self.assertIn(risk, result["releases"][0]["riskSummary"]["items"])
+        self.assertNotIn(risk, result["extensions"][0]["riskSummary"]["items"])
+
     def test_previous_cannot_change_owners_repositories_or_id(self):
         self.entry.update(self.source("1.1.0"))
         for key in ("id", "owner", "repository", "previous"):
