@@ -3,8 +3,8 @@
   "owner": "RafaelGoulartB",
   "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
   "package": {
-    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/41c11f45371b286433449e734ae8b8ebf26c0d20/extensions/packages/indiegala-library-1.1.0.heronite-ext",
-    "sha256": "45decfedaaec710c7cd91180988e15bcccac86e7694f339bcd42bbfbf6e1945e"
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/d9331e8b7fa0bd1fada7cc88b9c68da9a635e5e2/extensions/packages/indiegala-library-1.1.0.heronite-ext",
+    "sha256": "d8223cb48ceb176532b8facd8a838c37582c11242dab6f50ec4cb4b7c7fb24cd"
   },
   "previous": [
     {

@@ -3,8 +3,8 @@
   "owner": "RafaelGoulartB",
   "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
   "package": {
-    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/a648b45cdef3f159c0a65ae7d03bf56aeca3ea17/extensions/packages/humble-library-1.1.0.heronite-ext",
-    "sha256": "e5e0e7a298a8a76a9762c136c98c3dd39499be2c5435c752a443cde3409ae80a"
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/535b057393703ac0a7a440c46a9090ae1c8b1796/extensions/packages/humble-library-1.1.0.heronite-ext",
+    "sha256": "9c654f71da164970d2b49cdec80f373655abef59921646b3f9d0231486d1c365"
   },
   "previous": [
     {
