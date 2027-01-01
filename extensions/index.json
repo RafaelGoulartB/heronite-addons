@@ -80,6 +80,80 @@
       "repo": "https://github.com/TIGamingTV/HeroniteCustomImporter/releases/tag/v1.2"
     },
     {
+      "id": "doodplicate",
+      "name": "Doodplicate",
+      "version": "1.0.0",
+      "api": 1,
+      "author": "KyaaaDood",
+      "description": "Finds games you own more than once across stores, keeps one by your store priority and tags the rest as duplicates.",
+      "os": [],
+      "hosts": [
+        "store.steampowered.com",
+        "catalog.gog.com",
+        "id.twitch.tv",
+        "api.igdb.com",
+        "www.wikidata.org"
+      ],
+      "permissionsDigest": "b94b7a5513e6e5dfd6a9c25cf10eb7fa665d37cb9fbcb634be09dcb631f7eedb",
+      "riskSummary": {
+        "level": "high",
+        "items": [
+          {
+            "level": "high",
+            "title": "Hides games and shows hidden ones again"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to store.steampowered.com"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to catalog.gog.com"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to id.twitch.tv"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to api.igdb.com"
+          },
+          {
+            "level": "medium",
+            "title": "Connects to www.wikidata.org"
+          },
+          {
+            "level": "medium",
+            "title": "Reads the games you hid"
+          },
+          {
+            "level": "medium",
+            "title": "Changes games' categories"
+          },
+          {
+            "level": "low",
+            "title": "Saves files where you choose"
+          },
+          {
+            "level": "low",
+            "title": "Reads your library's games (titles, platforms, statuses)"
+          },
+          {
+            "level": "low",
+            "title": "Reads how long you played each game"
+          }
+        ]
+      },
+      "license": "MIT",
+      "homepage": "https://github.com/KyaaaDood/Doodplicate",
+      "package": {
+        "url": "https://raw.githubusercontent.com/KyaaaDood/Doodplicate/add3d37d91b37cdea7b3f24978930a93efe3515c/doodplicate-1.0.0.heronite-ext",
+        "sha256": "7ed4ab7cd6168898af50674ee8376bc5f880d7eba2f11564c22f6ec130577dfb",
+        "size": 20581
+      },
+      "repo": "https://github.com/KyaaaDood/Doodplicate/tree/add3d37d91b37cdea7b3f24978930a93efe3515c"
+    },
+    {
       "id": "epic-accounts",
       "name": "Cuentas Epic",
       "version": "1.2.0",
