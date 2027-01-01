@@ -1,0 +1,9 @@
+{
+  "id": "doodplicate",
+  "owner": "KyaaaDood",
+  "repository": "https://github.com/KyaaaDood/Doodplicate",
+  "package": {
+    "url": "https://raw.githubusercontent.com/KyaaaDood/Doodplicate/add3d37d91b37cdea7b3f24978930a93efe3515c/doodplicate-1.0.0.heronite-ext",
+    "sha256": "7ed4ab7cd6168898af50674ee8376bc5f880d7eba2f11564c22f6ec130577dfb"
+  }
+}
