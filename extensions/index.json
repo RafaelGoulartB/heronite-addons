@@ -156,10 +156,10 @@
     {
       "id": "epic-accounts",
       "name": "Cuentas Epic",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "api": 1,
       "author": "sullivan",
-      "description": "Respaldar y cargar varias cuentas de Epic en Heronite sin cerrar sesión en el launcher: guarda el user.json de Legendary en el almacenamiento del plugin y lo restaura al cambiar de cuenta.",
+      "description": "Respaldar y cargar varias cuentas de Epic en Heronite sin cerrar sesión en el launcher: guarda la sesión de Legendary en el llavero del sistema y la restaura al cambiar de cuenta.",
       "os": [],
       "hosts": [],
       "permissionsDigest": "d91138fa05d5494dfeeba47cc56259c2433b24a045ef6473eac1443945438664",
@@ -179,11 +179,11 @@
       "license": "MIT",
       "homepage": "https://github.com/Sulli05/heronite-epic-accounts",
       "package": {
-        "url": "https://github.com/Sulli05/heronite-epic-accounts/releases/download/v1.2.0/epic-accounts-1.2.0.heronite-ext",
-        "sha256": "b3147d53562e3b5f17798edd278def9774459d39c549ad0b8eb970b09b54e5bf",
-        "size": 8766
+        "url": "https://github.com/Sulli05/heronite-epic-accounts/releases/download/v1.3.0/epic-accounts-1.3.0.heronite-ext",
+        "sha256": "b58a0e41c6e9a4ebae31685820eae292f47cdfe1b6a3172fb98dcb00039803e5",
+        "size": 9144
       },
-      "repo": "https://github.com/Sulli05/heronite-epic-accounts/releases/tag/v1.2.0"
+      "repo": "https://github.com/Sulli05/heronite-epic-accounts/releases/tag/v1.3.0"
     },
     {
       "id": "google-play-library",
