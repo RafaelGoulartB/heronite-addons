@@ -3,7 +3,7 @@
   "owner": "RafaelGoulartB",
   "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
   "package": {
-    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/36d7635092973b8280120315910a8fb9f841ad39/extensions/packages/psn-library-1.0.0.heronite-ext",
-    "sha256": "3ec5295de0bc53e52eb9fd01f81c180fcb7a05480054a423772f8b42a108f17d"
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/4ccfa7b644d2df8fa54a18848c338ba09a621658/extensions/packages/psn-library-1.0.1.heronite-ext",
+    "sha256": "6cac5ab5595c13b96a36ca4bae4c36093c038e9a942129cc073b5f7221205dff"
   }
 }

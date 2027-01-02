@@ -1,0 +1,9 @@
+{
+  "id": "indiegala-library",
+  "owner": "RafaelGoulartB",
+  "repository": "https://github.com/RafaelGoulartB/heronite-addons-official",
+  "package": {
+    "url": "https://raw.githubusercontent.com/rafaelgoulartb/heronite-addons-official/4ccfa7b644d2df8fa54a18848c338ba09a621658/extensions/packages/indiegala-library-1.0.0.heronite-ext",
+    "sha256": "5d03a7ea6f8582c2861f11a731faf1d5ebd8d102ca48f11498464005a987c6f3"
+  }
+}
